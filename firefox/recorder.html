@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنجره ضبط — Fanotch Recorder (Firefox)</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <header class="rec-header">
+    <div class="brand">
+      <img class="brand-mark" src="icons/fanotech-mark.svg" width="38" height="38" alt="">
+      <div class="brand-text">
+        <div class="brand-name">فنوتک</div>
+        <div class="brand-sub" dir="ltr">Fanotch Recorder · Firefox</div>
+      </div>
+    </div>
+    <span class="rec-pill">پنجره ضبط</span>
+  </header>
+
+  <main class="rec-main">
+    <!-- ready -->
+    <section id="readyPanel" class="card rec-card">
+      <div class="rec-summary">
+        <div class="summary-row"><span>کیفیت تصویر</span><b id="sumQuality">—</b></div>
+        <div class="summary-row"><span>بیتریت</span><b id="sumBitrate">—</b></div>
+        <div class="summary-row"><span>فرمت خروجی</span><b>WebM (VP8/Opus)</b></div>
+        <div class="summary-row"><span>حجم تقریبی</span><b id="sumEstimate">—</b></div>
+      </div>
+
+      <label class="rec-toggle" for="audioToggle">
+        <span class="rec-toggle-text">
+          <b>ضبط صدا</b>
+          <span class="muted small">صدای کلاس از میکروفون یا ورودی صوتی سیستم (مثلاً Stereo Mix) ضبط می‌شود؛ فایرفاکس اجازه ضبط مستقیم صدای تب را نمی‌دهد.</span>
+        </span>
+        <span class="switch">
+          <input id="audioToggle" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <div class="rec-guide">
+        <b>مراحل شروع ضبط</b>
+        <ol>
+          <li>روی دکمه زیر بزنید.</li>
+          <li>در پنجره انتخاب فایرفاکس، تب کلاس (یا پنجره/صفحه کلاس) را انتخاب کنید.</li>
+          <li>ضبط آغاز می‌شود؛ این پنجره را می‌توانید کوچک یا پشت پنجره کلاس نگه دارید.</li>
+        </ol>
+      </div>
+
+      <div id="recMessage" class="msg msg-error" role="alert" hidden>
+        <span id="recMessageText" class="msg-text"></span>
+        <button id="recMessageClose" class="msg-close" type="button" aria-label="بستن پیام" title="بستن">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <button id="btnBegin" class="btn btn-primary btn-record" type="button">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="btnBeginLabel">شروع ضبط (انتخاب تصویر)</span>
+      </button>
+      <div id="readyHint" class="hint">با زدن دکمه، پنجره انتخاب تصویر فایرفاکس باز می‌شود.</div>
+    </section>
+
+    <!-- active -->
+    <section id="activePanel" class="card active-card" hidden>
+      <div class="rec-status"><span class="status-dot"></span><span id="recStatusText">در حال ضبط</span></div>
+      <div id="timer" class="timer">۰۰:۰۰</div>
+      <div id="recMeta" class="rec-meta"></div>
+      <div class="preview-wrap"><video id="preview" class="preview" muted playsinline></video></div>
+      <div id="recNote" class="note" hidden></div>
+      <div class="btn-row btn-row-2">
+        <button id="btnPause" class="btn btn-soft" type="button">توقف موقت</button>
+        <button id="btnStop" class="btn btn-danger" type="button">توقف و ذخیره</button>
+      </div>
+    </section>
+
+    <!-- saving -->
+    <section id="savingPanel" class="card saving-card" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="saving-title">در حال ذخیره‌سازی فایل…</div>
+      <div class="saving-sub">پس از آماده شدن، صفحه دانلود باز می‌شود.</div>
+    </section>
+  </main>
+
+  <footer class="rec-footer">
+    <div class="iran-clock" title="تاریخ شمسی و ساعت به وقت ایران">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 1.9"></path>
+      </svg>
+      <span id="iranClockDate" class="iran-date"></span>
+      <span class="iran-sep" aria-hidden="true">·</span>
+      <span id="iranClockTime" class="iran-time"></span>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

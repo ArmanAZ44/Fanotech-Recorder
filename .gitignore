@@ -1,0 +1,20 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.idea/
+.vscode/
+
+# Build artifacts
+dist/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# Dependencies / local tooling / test output
+node_modules/
+.workbuddy-ai/
+_shots/
+_t_*

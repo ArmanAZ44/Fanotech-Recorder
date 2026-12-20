@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fanotch Class Recorder</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-mark" src="icons/fanotech-mark.svg" width="38" height="38" alt="">
+      <div class="brand-text">
+        <div class="brand-name">فنوتک</div>
+        <div class="brand-sub" dir="ltr">Fanotch Class Recorder</div>
+      </div>
+    </div>
+    <button id="btnOptions" class="icon-btn" type="button" title="تنظیمات و الگوهای کلاس" aria-label="تنظیمات">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="app-body">
+    <section class="card page-card">
+      <div class="page-row">
+        <span class="page-label">صفحه فعلی</span>
+        <span id="detectChip" class="chip chip-muted">در حال بررسی…</span>
+      </div>
+      <div id="pageTitle" class="page-title">—</div>
+    </section>
+
+    <div id="messageBox" class="msg" role="status" hidden>
+      <span id="messageText" class="msg-text"></span>
+      <button id="messageClose" class="msg-close" type="button" aria-label="بستن پیام" title="بستن">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <!-- idle: settings + start -->
+    <section id="idlePanel" class="card">
+      <div class="setting">
+        <span class="setting-label">کیفیت تصویر</span>
+        <div id="qualityGroup" class="seg seg-quality" role="radiogroup" aria-label="کیفیت تصویر">
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="144">144p</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="240">240p</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="360">360p</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="480">480p</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="720">720p</button>
+          <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="1080">1080p</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting">
+          <span class="setting-label">بیتریت</span>
+          <div id="bitrateGroup" class="seg" role="radiogroup" aria-label="بیتریت">
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="low" title="ضعیف — کمترین حجم">ضعیف</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="medium" title="متوسط — متعادل">متوسط</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="high" title="قوی — بهترین کیفیت">قوی</button>
+          </div>
+        </div>
+
+        <div class="setting">
+          <span class="setting-label">فرمت خروجی</span>
+          <div id="formatGroup" class="seg" role="radiogroup" aria-label="فرمت خروجی">
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="webm" title="WebM — VP9/Opus (پیشنهادی)">WebM</button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="mp4" title="MP4 — H.264/AAC (آزمایشی)">MP4</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="estimate" class="estimate">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20h16"></path><path d="M7 16v-5"></path><path d="M12 16V7"></path><path d="M17 16v-8"></path>
+        </svg>
+        <span id="estimateText"></span>
+      </div>
+
+      <button id="btnStart" class="btn btn-primary btn-record" type="button">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="btnStartLabel">شروع ضبط کلاس</span>
+      </button>
+      <div id="startHint" class="hint"></div>
+    </section>
+
+    <!-- active recording -->
+    <section id="activePanel" class="card active-card" hidden>
+      <div class="rec-status"><span class="status-dot"></span><span id="recStatusText">در حال ضبط</span></div>
+      <div id="timer" class="timer">۰۰:۰۰</div>
+      <div id="recMeta" class="rec-meta"></div>
+      <div id="otherTabNote" class="note" hidden></div>
+      <div class="btn-row btn-row-2">
+        <button id="btnPause" class="btn btn-soft" type="button">توقف موقت</button>
+        <button id="btnStop" class="btn btn-danger" type="button">توقف و ذخیره</button>
+      </div>
+    </section>
+
+    <!-- saving -->
+    <section id="savingPanel" class="card saving-card" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="saving-title">در حال ذخیره‌سازی فایل…</div>
+      <div class="saving-sub">پس از آماده شدن، صفحه دانلود باز می‌شود.</div>
+    </section>
+
+    <!-- recent recordings -->
+    <section class="recent">
+      <div class="section-head">
+        <span class="section-title">ضبط‌های اخیر</span>
+        <span id="recentCount" class="section-count" hidden></span>
+      </div>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="iran-clock" title="تاریخ شمسی و ساعت به وقت ایران">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 1.9"></path>
+      </svg>
+      <span id="iranClockDate" class="iran-date"></span>
+      <span class="iran-sep" aria-hidden="true">·</span>
+      <span id="iranClockTime" class="iran-time"></span>
+    </div>
+    <div class="footer-links">
+      <a id="linkTelegram" class="link-btn link-telegram" href="https://t.me/ArmanAZPC" target="_blank" rel="noopener" title="کانال تلگرام ArmanAZPC">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg>
+        <span>کانال تلگرام</span>
+      </a>
+      <a id="linkGithub" class="link-btn link-github" href="https://github.com/ArmanAZ44/Fanotch-Recorder" target="_blank" rel="noopener" title="صفحه گیت‌هاب پروژه">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+        <span>گیت‌هاب</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

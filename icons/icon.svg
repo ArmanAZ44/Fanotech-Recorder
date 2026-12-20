@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Fanotch Recorder">
+  <defs>
+    <linearGradient id="bg512" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172a22"/>
+      <stop offset="0.55" stop-color="#0d1714"/>
+      <stop offset="1" stop-color="#080e0c"/>
+    </linearGradient>
+    <radialGradient id="bg512g" cx="0.74" cy="0.2" r="0.85">
+      <stop offset="0" stop-color="#03b36e" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#03b36e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bg512c"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#bg512c)">
+    <rect width="512" height="512" fill="url(#bg512)"/>
+    <rect width="512" height="512" fill="url(#bg512g)"/>
+  </g>
+  <rect x="7.168" y="7.168" width="497.664" height="497.664" rx="105.248" fill="none" stroke="#2bd08f" stroke-opacity="0.26" stroke-width="6.656"/>
+  <g transform="translate(259.151 256) scale(0.81016)">
+    <g transform="rotate(45)">
+      <rect x="-176" y="-176" width="55" height="118" fill="#03b36e"/>
+      <rect x="121" y="-176" width="55" height="352" fill="#03b36e"/>
+      <rect x="-121" y="-176" width="242" height="55" fill="#03b36e"/>
+      <rect x="-121" y="121" width="297" height="55" fill="#03b36e"/>
+      <rect x="-176" y="-45" width="55" height="70" rx="7" fill="#31c186"/>
+      <rect x="-176" y="35" width="55" height="76" rx="7" fill="#66cf9d"/>
+      <rect x="-186" y="121" width="56" height="56" rx="8" fill="#97deb8"/>
+      <rect x="-59" y="-59" width="118" height="118" fill="#03b36e"/>
+    </g>
+  </g>
+</svg>

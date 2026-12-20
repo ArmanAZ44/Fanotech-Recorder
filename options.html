@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیمات — Fanotch Class Recorder</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="page-body">
+  <main class="page-wrap">
+    <header class="page-head">
+      <div class="page-brand">
+        <img class="brand-mark" src="icons/fanotech-mark.svg" width="46" height="46" alt="">
+        <div class="brand-text">
+          <div class="brand-name">فنوتک</div>
+          <div class="brand-sub" dir="ltr">Fanotch Class Recorder</div>
+        </div>
+      </div>
+      <span class="page-pill">تنظیمات افزونه</span>
+    </header>
+
+    <section id="welcome" class="welcome" hidden>
+      <div class="welcome-head">
+        <span class="welcome-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+        </span>
+        <div>
+          <b>افزونه با موفقیت نصب شد</b>
+          <span class="welcome-sub">برای شروع ضبط کلاس، این چهار قدم را دنبال کنید:</span>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">۱</span><span>وارد صفحه کلاس شوید؛ مثلاً <code dir="ltr">https://fanotech.ir/5b9v5</code></span></li>
+        <li><span class="step-num">۲</span><span>آیکون افزونه با نشانگر نارنجی «●» مشخص می‌شود؛ روی آن کلیک کنید.</span></li>
+        <li><span class="step-num">۳</span><span>کیفیت (144p تا 1080p) و بیتریت (ضعیف / متوسط / قوی) را انتخاب کنید و «شروع ضبط کلاس» را بزنید.</span></li>
+        <li><span class="step-num">۴</span><span>پس از «توقف و ذخیره»، فایل خروجی در صفحه دانلود آماده می‌شود.</span></li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 12h17"></path><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18z"></path></svg>
+        </span>
+        <div>
+          <h2>شناسایی خودکار صفحه کلاس</h2>
+          <p class="muted">لینک‌های کلاس فنوتک به شکل <code dir="ltr">https://fanotech.ir/&lt;کد کلاس&gt;</code> و <code dir="ltr">conference.fanotech.ir/&lt;کد کلاس&gt;</code> همیشه به‌صورت خودکار شناسایی می‌شوند و نیازی به افزودن الگو ندارند. اگر پلتفرم کلاس دیگری هم دارید، الگوی آدرس آن را این‌جا اضافه کنید.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="patterns">الگوهای اضافی <span class="field-hint">هر خط یک الگو؛ <b>*</b> یعنی هر چیزی</span></label>
+        <textarea id="patterns" spellcheck="false" dir="ltr" placeholder="*://meet.google.com/*"></textarea>
+        <span class="field-hint">نمونه: <code dir="ltr">*://*.skyroom.online/*</code> یا <code dir="ltr">*://example.com/class/*</code> — الگوها روی کل آدرس صفحه (بدون حساسیت به حروف بزرگ و کوچک) بررسی می‌شوند.</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="testUrl">آزمایش یک آدرس</label>
+        <div class="test-row">
+          <input id="testUrl" type="text" placeholder="https://fanotech.ir/5b9v5" spellcheck="false" dir="ltr">
+          <button id="btnTest" class="btn btn-ghost" type="button">بررسی</button>
+        </div>
+        <div id="testResult" class="test-result" hidden></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnSave" class="btn btn-primary" type="button">ذخیره تنظیمات</button>
+        <button id="btnReset" class="btn btn-ghost" type="button">بازگردانی الگوهای پیش‌فرض</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"></path><path d="M18 7h2"></path><circle cx="16" cy="7" r="2"></circle><path d="M4 17h2"></path><path d="M10 17h10"></path><circle cx="8" cy="17" r="2"></circle></svg>
+        </span>
+        <div>
+          <h2>رفتار افزونه</h2>
+        </div>
+      </div>
+
+      <label class="toggle-row" for="autoDownload">
+        <span class="toggle-text">
+          <b>باز شدن خودکار صفحه دانلود</b>
+          <span class="muted small">پس از پایان ضبط، صفحه دانلود باز شود و دانلود فایل شروع شود. اگر غیرفعال باشد، صفحه دانلود باز می‌شود اما باید دکمه «دانلود فایل» را خودتان بزنید.</span>
+        </span>
+        <span class="switch">
+          <input id="autoDownload" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <div class="divider"></div>
+      <p class="muted small" style="margin:0">
+        کیفیت پیش‌فرض، بیتریت و فرمت خروجی را می‌توانید هر بار از پنجره خود افزونه (با کلیک روی آیکون) انتخاب کنید؛
+        آخرین انتخاب شما به‌صورت خودکار ذخیره می‌شود.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.3a2.6 2.6 0 1 1 3.8 2.3c-.8.5-1.3 1-1.3 1.9"></path><path d="M12 17.2h.01"></path></svg>
+        </span>
+        <div>
+          <h2>راهنما و نکات مهم</h2>
+          <p class="muted">برای دیدن جزئیات هر موضوع، روی عنوان آن کلیک کنید.</p>
+        </div>
+      </div>
+
+      <div class="help-list">
+        <details class="help-item">
+          <summary>شروع ضبط با یک کلیک</summary>
+          <p>مرورگر اجازه نمی‌دهد افزونه بدون تعامل کاربر ضبط را به‌صورت کاملاً خودکار شروع کند؛ به همین دلیل با ورود به صفحه کلاس، آیکون افزونه با نشانگر نارنجی «●» علامت‌گذاری می‌شود و با یک کلیک روی آیکون و زدن «شروع ضبط کلاس» ضبط آغاز می‌شود. در نسخه فایرفاکس، پس از زدن دکمه شروع، پنجره ضبط باز می‌شود و انتخاب تصویر (تب کلاس) در آن انجام می‌گیرد.</p>
+        </details>
+        <details class="help-item">
+          <summary>پنجره کلاس را باز نگه دارید</summary>
+          <p>هنگام ضبط، تب کلاس را نبندید. اگر پنجره مرورگر را minimize کنید یا تب کلاس را کاملاً بپوشانید، ممکن است نرخ فریم ضبط کاهش یابد؛ بهتر است پنجره کلاس باز بماند (می‌توانید پنجره را جابه‌جا کنید یا پشت پنجره‌های دیگر بگذارید).</p>
+        </details>
+        <details class="help-item">
+          <summary>صدای کلاس</summary>
+          <p>هنگام ضبط در کروم و اج، صدای تب توسط مرورگر قطع می‌شود و افزونه همان صدا را پخش می‌کند تا کلاس را بشنوید؛ در فایرفاکس صدای کلاس از میکروفون یا ورودی صوتی انتخاب‌شده (مثلاً Stereo Mix) ضبط می‌شود. اگر صدایی نشنیدید، صدای سیستم یا تب را بررسی کنید؛ ضبط صدا در هر صورت ادامه دارد.</p>
+        </details>
+        <details class="help-item">
+          <summary>کیفیت خروجی</summary>
+          <p>ارتفاع تصویر خروجی دقیقاً برابر کیفیت انتخابی (144p، 240p، 360p، 480p، 720p یا 1080p) است و نسبت تصویر حفظ می‌شود. اگر اندازه تصویر منبع از کیفیت انتخابی کوچک‌تر باشد، تصویر بزرگ‌نمایی (Upscale) می‌شود؛ برای بهترین نتیجه، صفحه کلاس را تمام‌صفحه یا در پنجره بزرگ نمایش دهید.</p>
+        </details>
+        <details class="help-item">
+          <summary>بیتریت و حجم فایل</summary>
+          <p>سه سطح ضعیف (کمترین حجم)، متوسط (متعادل) و قوی (بهترین کیفیت) برای هر کیفیت تصویر تنظیم شده است. حجم تقریبی هر ساعت در پنجره افزونه نمایش داده می‌شود.</p>
+        </details>
+        <details class="help-item">
+          <summary>فرمت خروجی</summary>
+          <p>WebM با کدک VP9/VP8 و Opus در همه مرورگرها پشتیبانی می‌شود و پیشنهاد می‌شود (فایرفاکس از VP8/Opus استفاده می‌کند). گزینه MP4 (H.264/AAC) فقط در نسخه کروم و اج جدید آزمایشی است و در فایرفاکس در دسترس نیست؛ اگر مرورگر پشتیبانی نکند، به‌صورت خودکار WebM ضبط می‌شود.</p>
+        </details>
+        <details class="help-item">
+          <summary>ذخیره‌سازی و ضبط‌های اخیر</summary>
+          <p>حین ضبط، داده‌ها به‌صورت تکه‌های یک‌ثانیه‌ای در حافظه مرورگر (IndexedDB) ذخیره می‌شوند تا کلاس‌های طولانی با مصرف رم زیاد متوقف نشوند. پس از دانلود فایل، می‌توانید ضبط را از فهرست «ضبط‌های اخیر» حذف کنید.</p>
+        </details>
+        <details class="help-item">
+          <summary>محدودیت‌ها</summary>
+          <p>از صفحات داخلی مرورگر (chrome:// یا about:) و فروشگاه افزونه‌ها نمی‌توان ضبط گرفت. محتوای دارای DRM ممکن است تصویر سیاه ضبط شود؛ کلاس‌های فنوتک مبتنی بر WebRTC هستند و این مشکل را ندارند.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel quick-test">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5-11-6.5z"></path></svg>
+        </span>
+        <div>
+          <h2>تست سریع بدون کلاس واقعی</h2>
+          <p class="muted">یک صفحه کلاس آزمایشی همراه افزونه قرار دارد. در پوشه افزونه دستور <code dir="ltr">python -m http.server 8765</code> را اجرا کنید و سپس صفحه آزمایشی را باز کنید تا شناسایی خودکار، ضبط تصویر و صدا را امتحان کنید.</p>
+        </div>
+        <a class="btn btn-soft" href="http://localhost:8765/demo/demo-class.html" target="_blank" rel="noopener">باز کردن صفحه آزمایشی</a>
+      </div>
+    </section>
+
+    <section class="panel links-panel">
+      <div class="panel-head">
+        <span class="panel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.4"></path><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.3-1.3"></path></svg>
+        </span>
+        <div>
+          <h2>پیوندها و پشتیبانی</h2>
+          <p class="muted">تازه‌ترین خبرها و نسخه‌های جدید در کانال تلگرام منتشر می‌شود؛ سورس پروژه، نسخه‌های نصبی و گزارش مشکل از طریق گیت‌هاب در دسترس است.</p>
+        </div>
+      </div>
+      <div class="link-row">
+        <a class="link-btn link-telegram" href="https://t.me/ArmanAZPC" target="_blank" rel="noopener" title="کانال تلگرام ArmanAZPC">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg>
+          <span>کانال تلگرام</span>
+        </a>
+        <a class="link-btn link-github" href="https://github.com/ArmanAZ44/Fanotch-Recorder" target="_blank" rel="noopener" title="صفحه گیت‌هاب پروژه">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+          <span>گیت‌هاب پروژه</span>
+        </a>
+        <a class="link-btn link-issues" href="https://github.com/ArmanAZ44/Fanotch-Recorder/issues" target="_blank" rel="noopener" title="گزارش مشکل یا پیشنهاد در گیت‌هاب">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"></path><path d="M12 16.5h.01"></path><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20.2h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+          <span>گزارش مشکل</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <span>فنوتک · Fanotch Class Recorder · ساخته‌شده توسط <a href="https://t.me/ArmanAZPC" target="_blank" rel="noopener">Arman Az</a></span>
+      <span id="appVersion" dir="ltr"></span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

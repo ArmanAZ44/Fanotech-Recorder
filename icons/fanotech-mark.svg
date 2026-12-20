@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Fanotch">
+  <g transform="translate(259.785 256) scale(0.97314)">
+    <g transform="rotate(45)">
+      <rect x="-176" y="-176" width="55" height="118" fill="#03b36e"/>
+      <rect x="121" y="-176" width="55" height="352" fill="#03b36e"/>
+      <rect x="-121" y="-176" width="242" height="55" fill="#03b36e"/>
+      <rect x="-121" y="121" width="297" height="55" fill="#03b36e"/>
+      <rect x="-176" y="-45" width="55" height="70" rx="7" fill="#31c186"/>
+      <rect x="-176" y="35" width="55" height="76" rx="7" fill="#66cf9d"/>
+      <rect x="-186" y="121" width="56" height="56" rx="8" fill="#97deb8"/>
+      <rect x="-59" y="-59" width="118" height="118" fill="#03b36e"/>
+    </g>
+  </g>
+</svg>
