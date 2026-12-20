@@ -12,7 +12,7 @@
   - صفحه دانلود زمان ضبط را به‌صورت کامل نشان می‌دهد: «یکشنبه ۲۹ آذر ۱۴۰۵، ساعت ۱۷:۴۲ (به وقت ایران)».
   - فهرست «ضبط‌های اخیر» پاپ‌آپ تاریخ و ساعت شمسی هر ضبط را نمایش می‌دهد.
   - ساعت و تاریخ شمسی زندهٔ ایران در پایین پاپ‌آپ و پنجرهٔ ضبط فایرفاکس اضافه شد.
-- **نسخهٔ جداگانهٔ فایرفاکس:** بستهٔ مستقل `fanotech-recorder-firefox-v1.0.0.zip/.xpi` با مانیفست، ایونت‌پیج، پاپ‌آپ و پنجرهٔ ضبط مخصوص فایرفاکس (سازگار با Firefox 115+):
+- **نسخهٔ جداگانهٔ فایرفاکس:** بستهٔ مستقل `fanotech-recorder-firefox-v1.0.0.zip/.xpi` با مانیفست، ایونت‌پیج، پاپ‌آپ و پنجرهٔ ضبط مخصوص فایرفاکس (سازگار با Firefox 140+ و Firefox for Android 142+):
   - ضبط تصویر با انتخاب تب/پنجره/صفحه (`getDisplayMedia`) و مقیاس‌بندی روی canvas تا کیفیت انتخابی (144p تا 1080p).
   - ضبط اختیاری صدا از میکروفون یا ورودی صوتی سیستم (مثل Stereo Mix) و خروجی WebM (VP8/Opus).
   - کنترل کامل از پاپ‌آپ (توقف موقت/ادامه/توقف و ذخیره) و همگام‌سازی وضعیت با پنجرهٔ ضبط.
@@ -38,6 +38,7 @@
 - **فایرفاکس:** افزودن کلید الزامی `browser_specific_settings.gecko.data_collection_permissions` با مقدار `["none"]` به مانیفست، تا افزونه در نسخه‌های جدید فایرفاکس بدون خطای «The data_collection_permissions property is missing» نصب شود.
 - **فایرفاکس / فروشگاه AMO:** کلید `admin_install_only` از مانیفست عمومی فایرفاکس حذف شد تا ثبت در کانال‌های عادی فروشگاه Mozilla (`On this site` / `On your own`) بدون خطای `The "admin_install_only" property is reserved and can only be used in enterprise add-ons` انجام شود؛ کلیدهای `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` در مانیفست حفظ شدند و راهنمای تفاوت کانال عمومی با کانال Enterprise به مستندات اضافه شد.
 - **هشدارهای اعتبارسنجی Mozilla:** آیکون‌های پاپ‌آپ و نتیجهٔ آزمون آدرس در صفحهٔ تنظیمات بدون `innerHTML` ساخته می‌شوند تا هشدارهای `UNSAFE_VAR_ASSIGNMENT` در addons-linter از بین برود.
+- **حداقل نسخهٔ فایرفاکس در مانیفست:** مقدار `browser_specific_settings.gecko.strict_min_version` به `140.0` (نسخه‌ای که `data_collection_permissions` در آن معرفی شد) و `browser_specific_settings.gecko_android.strict_min_version` به `142.0` به‌روزرسانی شد تا هشدارهای «Manifest key not supported by the specified minimum Firefox version» و «... Firefox for Android version» در AMO از بین برود.
 
 ## [1.0.0-beta.1] — 2026-12-20
 

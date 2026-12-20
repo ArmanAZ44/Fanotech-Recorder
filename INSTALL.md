@@ -57,7 +57,7 @@
 
 ## ۲) نصب روی فایرفاکس
 
-نسخهٔ فایرفاکس **جدا از نسخه کروم** است و موتور ضبط مخصوص خودش را دارد (پنجرهٔ ضبط + انتخاب تب). حداقل نسخه: **Firefox 115** به بالا.
+نسخهٔ فایرفاکس **جدا از نسخه کروم** است و موتور ضبط مخصوص خودش را دارد (پنجرهٔ ضبط + انتخاب تب). حداقل نسخه: **Firefox 140** به بالا (Firefox for Android 142 به بالا).
 
 ### روش الف — نصب موقت (سریع، روی همه نسخه‌های فایرفاکس)
 
@@ -93,13 +93,13 @@
 2. در مرحلهٔ **How to Distribute this Version** یکی از این دو گزینه را انتخاب کنید:
    - **On this site (listed):** افزونه به‌صورت عمومی در فروشگاه AMO نمایش داده می‌شود و بعد از بررسی Mozilla در دسترس همه قرار می‌گیرد (پیشنهادی برای این افزونه).
    - **On your own (unlisted):** Mozilla فقط فایل XPI را امضا می‌کند و آن را از Developer Hub دانلود می‌کنید تا خودتان توزیع کنید (بدون نمایش عمومی در فروشگاه).
-3. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را بارگذاری کنید و مراحل را تا پایان ادامه دهید. حداقل نسخهٔ Firefox در مانیفست `115.0` است و در AMO قابل انتخاب است.
+3. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را بارگذاری کنید و مراحل را تا پایان ادامه دهید. حداقل نسخهٔ Firefox در مانیفست `140.0` (و Firefox for Android برابر `142.0`) است و در AMO قابل انتخاب است.
 
 > **مهم — دربارهٔ خطاهای `admin_install_only` در AMO:**
 > این بسته برای انتشار عمومی در فروشگاه است و کلید `admin_install_only` عمداً در مانیفست آن نیست. در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **On this site (listed)** یا **On your own (unlisted)** را انتخاب کنید؛ اعتبارسنجی هر دو کانال با مانیفست فعلی بدون خطا انجام می‌شود.
 > - اگر خطای `"/browser_specific_settings/gecko/admin_install_only" property must be set to "true"` / `The "admin_install_only" property must be set to "true" in an enterprise add-on` دیدید، یعنی گزینهٔ **An enterprise add-on** (یا در صفحهٔ Validate گزینهٔ Enterprise) انتخاب شده است؛ آن کانال مخصوص افزونه‌های سازمانی است و به `admin_install_only: true` نیاز دارد که در این بسته نیست.
 > - اگر خطای `The "admin_install_only" property is reserved and can only be used in enterprise add-ons` دیدید، یعنی بستهٔ قدیمی‌تری که `admin_install_only: true` داشت بارگذاری شده است؛ بستهٔ به‌روزشده را دوباره دانلود کنید (این کلید فقط در بستهٔ مخصوص Enterprise باید باشد و در کانال‌های عادی فروشگاه مجاز نیست).
-> مانیفست این بسته کلیدهای لازم فروشگاه شامل `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` را دارد؛ برای انتشار سازمانی باید یک بستهٔ جداگانه با `admin_install_only: true` ساخته شود.
+> مانیفست این بسته کلیدهای لازم فروشگاه شامل `id`، `strict_min_version` (`140.0` برای دسکتاپ و `142.0` برای اندروید در `gecko_android`) و `data_collection_permissions.required: ["none"]` را دارد؛ برای انتشار سازمانی باید یک بستهٔ جداگانه با `admin_install_only: true` ساخته شود.
 
 ### بررسی نصب نسخه فایرفاکس
 

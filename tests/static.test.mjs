@@ -42,7 +42,9 @@ test('Firefox manifest is a separate MV3 build without Chrome-only APIs', () => 
   assert.ok(m.name.includes('Firefox'));
   assert.ok(m.browser_specific_settings && m.browser_specific_settings.gecko);
   assert.ok(m.browser_specific_settings.gecko.id.includes('@'));
-  assert.ok(parseFloat(m.browser_specific_settings.gecko.strict_min_version) >= 115);
+  assert.ok(parseFloat(m.browser_specific_settings.gecko.strict_min_version) >= 140);
+  assert.ok(m.browser_specific_settings.gecko_android);
+  assert.ok(parseFloat(m.browser_specific_settings.gecko_android.strict_min_version) >= 142);
   assert.deepEqual(
     m.browser_specific_settings.gecko.data_collection_permissions,
     { required: ['none'] },

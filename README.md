@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/status-stable-03b36e?style=flat-square&labelColor=202020)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-05935b?style=flat-square&labelColor=202020)
 ![Chrome | Edge](https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-3a3a3a?style=flat-square&labelColor=202020)
-![Firefox](https://img.shields.io/badge/Firefox-115%2B-ff7139?style=flat-square&labelColor=202020&logo=firefox-browser&logoColor=white)
+![Firefox](https://img.shields.io/badge/Firefox-140%2B-ff7139?style=flat-square&labelColor=202020&logo=firefox-browser&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-05935b?style=flat-square&labelColor=202020)
 
 <br>
@@ -43,7 +43,7 @@
 | موتور ضبط | `tabCapture` + سند Offscreen — ضبط مستقیم تب در پس‌زمینه | پنجرهٔ ضبط اختصاصی + `getDisplayMedia` (انتخاب تب/پنجره/صفحه) |
 | صدا | صدای مستقیم تب (استریو) | میکروفون یا ورودی صوتی سیستم (مثلاً Stereo Mix) |
 | فرمت خروجی | WebM (VP9/VP8 + Opus) و MP4 آزمایشی | WebM (VP8 + Opus) |
-| حداقل نسخه مرورگر | Chrome / Edge 116 | Firefox 115 |
+| حداقل نسخه مرورگر | Chrome / Edge 116 | Firefox 140 (اندروید 142) |
 | روش نصب | `Load unpacked` در صفحه افزونه‌ها | `Load Temporary Add-on` در `about:debugging` |
 | بسته شدن پنجره | ضبط در پس‌زمینه ادامه دارد | پنجرهٔ ضبط باید باز بماند (کوچک کردن اشکالی ندارد) |
 
