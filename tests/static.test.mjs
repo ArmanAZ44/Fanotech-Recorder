@@ -43,6 +43,11 @@ test('Firefox manifest is a separate MV3 build without Chrome-only APIs', () => 
   assert.ok(m.browser_specific_settings && m.browser_specific_settings.gecko);
   assert.ok(m.browser_specific_settings.gecko.id.includes('@'));
   assert.ok(parseFloat(m.browser_specific_settings.gecko.strict_min_version) >= 115);
+  assert.deepEqual(
+    m.browser_specific_settings.gecko.data_collection_permissions,
+    { required: ['none'] },
+    'Firefox requires the data_collection_permissions manifest key (required: ["none"])'
+  );
   assert.deepEqual(m.background.scripts, ['shared.js', 'background.js']);
   assert.equal(m.background.service_worker, undefined);
   for (const p of ['tabCapture', 'offscreen']) {
