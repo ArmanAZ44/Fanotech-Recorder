@@ -48,6 +48,16 @@ test('Firefox manifest is a separate MV3 build without Chrome-only APIs', () => 
     { required: ['none'] },
     'Firefox requires the data_collection_permissions manifest key (required: ["none"])'
   );
+  assert.equal(
+    m.browser_specific_settings.gecko.admin_install_only,
+    undefined,
+    'admin_install_only is reserved for enterprise-only add-ons and must not be set in the public Firefox build'
+  );
+  assert.equal(
+    m.browser_specific_settings.gecko.update_url,
+    undefined,
+    'update_url is only allowed for self-hosted/enterprise add-ons'
+  );
   assert.deepEqual(m.background.scripts, ['shared.js', 'background.js']);
   assert.equal(m.background.service_worker, undefined);
   for (const p of ['tabCapture', 'offscreen']) {
@@ -160,4 +170,14 @@ test('docs mention v1.0.0, both editions and the social links', () => {
   assert.ok(install.includes(TELEGRAM) && install.includes(GITHUB));
   const changelog = read('CHANGELOG.md');
   assert.ok(/\[1\.0\.0\]/.test(changelog), 'CHANGELOG missing 1.0.0 entry');
+});
+
+test('AMO submission docs explain the enterprise admin_install_only error', () => {
+  const install = read('INSTALL.md');
+  assert.ok(install.includes('admin_install_only'), 'INSTALL.md missing admin_install_only guidance');
+  assert.ok(install.includes('On this site') && install.includes('On your own'), 'INSTALL.md missing AMO channel guidance');
+  const readme = read('README.md');
+  assert.ok(readme.includes('admin_install_only'), 'README.md missing admin_install_only guidance');
+  const ffReadme = read('firefox/README-FIREFOX.txt');
+  assert.ok(ffReadme.includes('admin_install_only'), 'README-FIREFOX.txt missing admin_install_only guidance');
 });

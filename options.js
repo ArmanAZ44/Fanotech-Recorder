@@ -74,22 +74,42 @@
     showToast('الگوهای پیش‌فرض بازگردانده شد؛ برای اعمال، «ذخیره تنظیمات» را بزنید.');
   }
 
+  function showTestResult(chipClass, chipText, noteText) {
+    const box = $('testResult');
+    const chip = document.createElement('span');
+    chip.className = 'chip ' + chipClass;
+    chip.textContent = chipText;
+    box.replaceChildren(chip);
+    if (noteText) {
+      box.appendChild(document.createTextNode(' '));
+      const note = document.createElement('span');
+      note.className = 'muted small';
+      note.textContent = noteText;
+      box.appendChild(note);
+    }
+  }
+
   function testUrl() {
     const url = $('testUrl').value.trim();
-    const box = $('testResult');
-    box.hidden = false;
+    $('testResult').hidden = false;
     if (!url) {
-      box.innerHTML = '<span class="chip chip-muted">آدرسی وارد نشده است</span>';
+      showTestResult('chip-muted', 'آدرسی وارد نشده است', '');
       return;
     }
     const fanotech = F.isFanotechClassUrl(url);
     const matched = F.urlMatches(url, parsePatterns());
     if (matched) {
-      box.innerHTML = '<span class="chip chip-green">شناسایی می‌شود</span> ' +
-        (fanotech ? '<span class="muted small">— لینک کلاس فنوتک است (شناسایی خودکار)</span>' : '<span class="muted small">— با یکی از الگوهای شما مطابقت دارد</span>');
+      showTestResult(
+        'chip-green',
+        'شناسایی می‌شود',
+        fanotech ? '— لینک کلاس فنوتک است (شناسایی خودکار)' : '— با یکی از الگوهای شما مطابقت دارد'
+      );
     } else {
-      box.innerHTML = '<span class="chip chip-muted">شناسایی نمی‌شود</span> ' +
-        '<span class="muted small">— می‌توانید الگوی آن را به فهرست بالا اضافه کنید (البته ضبط دستی همین تب همیشه ممکن است)</span>';
+      showTestResult(
+        'chip-muted',
+        'شناسایی نمی‌شود',
+        '— می‌توانید الگوی آن را به فهرست بالا اضافه کنید (البته ضبط دستی همین تب همیشه ممکن است)'
+      );
     }
   }
 })();

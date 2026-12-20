@@ -20,9 +20,49 @@
   let tickHandle = null;
   let pendingDelete = { id: null, timer: null };
 
-  const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>';
-  const ICON_TRASH = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg>';
-  const ICON_VIDEO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3"></path></svg>';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  // Icons are built with DOM APIs instead of raw HTML strings so Mozilla's add-on
+  // validator reports no UNSAFE_VAR_ASSIGNMENT warnings.
+  function makeSvgIcon(size, strokeWidth, parts) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', String(strokeWidth));
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    parts.forEach(function (part) {
+      const el = document.createElementNS(SVG_NS, part.tag);
+      Object.keys(part.attrs).forEach(function (key) { el.setAttribute(key, part.attrs[key]); });
+      svg.appendChild(el);
+    });
+    return svg;
+  }
+
+  function iconNode(kind) {
+    if (kind === 'download') {
+      return makeSvgIcon(15, 2, [
+        { tag: 'path', attrs: { d: 'M12 3v12' } },
+        { tag: 'path', attrs: { d: 'm7 10 5 5 5-5' } },
+        { tag: 'path', attrs: { d: 'M5 21h14' } },
+      ]);
+    }
+    if (kind === 'trash') {
+      return makeSvgIcon(15, 2, [
+        { tag: 'path', attrs: { d: 'M3 6h18' } },
+        { tag: 'path', attrs: { d: 'M8 6V4h8v2' } },
+        { tag: 'path', attrs: { d: 'M6 6l1 14h10l1-14' } },
+      ]);
+    }
+    return makeSvgIcon(17, 1.9, [
+      { tag: 'rect', attrs: { x: '3', y: '5', width: '13', height: '14', rx: '3' } },
+      { tag: 'path', attrs: { d: 'm16 10 5-3v10l-5-3' } },
+    ]);
+  }
 
   document.addEventListener('DOMContentLoaded', init);
 
@@ -348,7 +388,7 @@
 
   function renderRecent() {
     const list = els.recentList;
-    list.innerHTML = '';
+    list.replaceChildren();
 
     if (els.recentCount) {
       els.recentCount.hidden = !recent.length;
@@ -369,7 +409,7 @@
       const icon = document.createElement('div');
       icon.className = 'rec-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML = ICON_VIDEO;
+      icon.appendChild(iconNode('video'));
 
       const info = document.createElement('div');
       info.className = 'rec-info';
@@ -398,7 +438,7 @@
       dl.dataset.id = rec.id;
       dl.title = 'دانلود';
       dl.setAttribute('aria-label', 'دانلود');
-      dl.innerHTML = ICON_DOWNLOAD;
+      dl.appendChild(iconNode('download'));
 
       const del = document.createElement('button');
       del.type = 'button';
@@ -407,7 +447,7 @@
       del.dataset.id = rec.id;
       del.title = 'حذف از حافظه مرورگر';
       del.setAttribute('aria-label', 'حذف');
-      del.innerHTML = ICON_TRASH;
+      del.appendChild(iconNode('trash'));
 
       actions.appendChild(dl);
       actions.appendChild(del);
@@ -425,7 +465,7 @@
     pendingDelete.timer = null;
     els.recentList.querySelectorAll('button.confirming').forEach(function (b) {
       b.classList.remove('confirming');
-      b.innerHTML = ICON_TRASH;
+      b.replaceChildren(iconNode('trash'));
       b.title = 'حذف از حافظه مرورگر';
     });
   }
