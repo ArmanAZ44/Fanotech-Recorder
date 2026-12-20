@@ -1,5 +1,5 @@
 /*
- * Fanotch Class Recorder — shared constants & helpers
+ * Fanotech Class Recorder — shared constants & helpers
  * Loaded in: service worker (importScripts), offscreen document, popup, options, download page, content script.
  */
 (function (root) {
@@ -15,9 +15,9 @@
 
   const LINKS = {
     telegram: 'https://t.me/ArmanAZPC',
-    github: 'https://github.com/ArmanAZ44/Fanotch-Recorder',
-    issues: 'https://github.com/ArmanAZ44/Fanotch-Recorder/issues',
-    releases: 'https://github.com/ArmanAZ44/Fanotch-Recorder/releases/latest',
+    github: 'https://github.com/ArmanAZ44/Fanotech-Recorder',
+    issues: 'https://github.com/ArmanAZ44/Fanotech-Recorder/issues',
+    releases: 'https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest',
   };
 
   /* ----------------------------- Quality / bitrate ----------------------------- */
@@ -381,12 +381,12 @@
   }
 
   /* ----------------------------- IndexedDB storage ----------------------------- */
-  /* DB: fanotch-class-recorder
+  /* DB: fanotech-class-recorder
    *  - chunks     : { key: "<recordingId>:<seq padded>", recordingId, seq, blob }
    *  - recordings : { id, name, mime, size, durationMs, quality, bitrate, format, createdAt, finishedAt, width, height, error }
    */
 
-  const DB_NAME = 'fanotch-class-recorder';
+  const DB_NAME = 'fanotech-class-recorder';
   const DB_VERSION = 1;
   let dbPromise = null;
 
@@ -485,7 +485,7 @@
 
   /* ----------------------------- Export ----------------------------- */
 
-  root.Fanotch = {
+  root.Fanotech = {
     LINKS: LINKS,
     QUALITIES: QUALITIES,
     BITRATES: BITRATES,

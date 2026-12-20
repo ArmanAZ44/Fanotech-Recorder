@@ -1,10 +1,10 @@
 /*
- * Fanotch Class Recorder — options page
+ * Fanotech Class Recorder — options page
  */
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   const $ = function (id) { return document.getElementById(id); };
 
   let settings = F.normalizeSettings(null);

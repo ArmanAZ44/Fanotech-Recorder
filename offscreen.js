@@ -1,5 +1,5 @@
 /*
- * Fanotch Class Recorder — offscreen recorder engine
+ * Fanotech Class Recorder — offscreen recorder engine
  *
  * Captures the tab stream (video + audio), rescales the video to the requested height
  * (144p … 1080p) and feeds it to MediaRecorder together with the tab audio track at the
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   let session = null;
 
   /* ----------------------------- messaging ----------------------------- */
@@ -194,7 +194,7 @@
             outVideoTrack = null;
           }
         } catch (err) {
-          console.warn('[Fanotch] frame pipeline unavailable, using canvas fallback:', err);
+          console.warn('[Fanotech] frame pipeline unavailable, using canvas fallback:', err);
           await abortFramePipeline(sess);
           outVideoTrack = null;
         }
@@ -219,7 +219,7 @@
             sess.audioCtx.resume().catch(function () {});
           }
         } catch (err) {
-          console.warn('[Fanotch] audio monitor failed:', err);
+          console.warn('[Fanotech] audio monitor failed:', err);
         }
       }
 
@@ -251,11 +251,11 @@
         const blob = ev.data;
         sess.idbChain = sess.idbChain
           .then(function () { return F.idbAddChunk(sess.recordingId, seq, blob); })
-          .catch(function (e) { console.warn('[Fanotch] chunk persist failed:', e); });
+          .catch(function (e) { console.warn('[Fanotech] chunk persist failed:', e); });
       };
       recorder.onerror = function (ev) {
         const e = ev && ev.error;
-        console.warn('[Fanotch] recorder error:', e);
+        console.warn('[Fanotech] recorder error:', e);
         sess.error = (e && e.message) || 'خطای ضبط‌کننده';
         stopInternal(sess);
       };
@@ -364,7 +364,7 @@
       }
       resolveFirst(false);
     } catch (err) {
-      console.warn('[Fanotch] frame pump stopped:', err);
+      console.warn('[Fanotech] frame pump stopped:', err);
       resolveFirst(false);
       if (sess.active && sess.recorder && sess.recorder.state !== 'inactive') {
         sess.error = 'خطا در پردازش تصویر: ' + errText(err);
@@ -484,7 +484,7 @@
       error: sess.error || null,
     };
 
-    try { await F.idbSaveRecording(meta); } catch (e) { console.warn('[Fanotch] saving metadata failed:', e); }
+    try { await F.idbSaveRecording(meta); } catch (e) { console.warn('[Fanotech] saving metadata failed:', e); }
 
     if (session === sess) session = null;
 

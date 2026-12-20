@@ -1,5 +1,5 @@
 /*
- * Fanotch Class Recorder (Firefox edition) — background event page
+ * Fanotech Class Recorder (Firefox edition) — background event page
  *
  * Firefox does not provide the tabCapture or offscreen APIs, so the recording itself runs in a
  * dedicated extension window (recorder.html). This event page keeps the recording state in
@@ -7,12 +7,12 @@
  * the download page when a recording is finished.
  */
 
-const F = globalThis.Fanotch;
+const F = globalThis.Fanotech;
 const STATE_KEY = 'recState';
 const LAST_ERROR_KEY = 'lastError';
 const RECORDER_KEY = 'recorderWin';
 const PENDING_KEY = 'pendingStart';
-const DEFAULT_TITLE = 'Fanotch Class Recorder';
+const DEFAULT_TITLE = 'Fanotech Class Recorder';
 
 /* ----------------------------- session storage helpers ----------------------------- */
 
@@ -163,9 +163,9 @@ async function handleRecorderState(recState) {
   });
   await setState(state);
   if (state.status === 'recording') {
-    await setBadge(state.tabId, 'REC', '#e5484d', 'Fanotch Recorder — در حال ضبط');
+    await setBadge(state.tabId, 'REC', '#e5484d', 'Fanotech Recorder — در حال ضبط');
   } else if (state.status === 'paused') {
-    await setBadge(state.tabId, 'II', '#f59e0b', 'Fanotch Recorder — ضبط موقتاً متوقف است');
+    await setBadge(state.tabId, 'II', '#f59e0b', 'Fanotech Recorder — ضبط موقتاً متوقف است');
   }
   return { ok: true, state: state };
 }
@@ -177,7 +177,7 @@ async function relayToRecorder(type) {
     // Mark as "saving" before telling the recorder to stop so the UI switches immediately.
     const saving = Object.assign({}, cur, { status: 'saving' });
     await setState(saving);
-    await setBadge(cur.tabId, 'REC', '#f59e0b', 'Fanotch Recorder — در حال ذخیره‌سازی فایل');
+    await setBadge(cur.tabId, 'REC', '#f59e0b', 'Fanotech Recorder — در حال ذخیره‌سازی فایل');
     try {
       await chrome.runtime.sendMessage({ to: 'recorder', type: 'stop' });
     } catch (e) {
@@ -330,7 +330,7 @@ async function handleBackground(msg, sender) {
       const cur = await getState();
       const isRecTab = cur.status !== 'idle' && cur.tabId === sender.tab.id;
       if (!isRecTab) {
-        await setBadge(sender.tab.id, '●', '#f59e0b', 'کلاس شناسایی شد — روی آیکون Fanotch Recorder کلیک کنید');
+        await setBadge(sender.tab.id, '●', '#f59e0b', 'کلاس شناسایی شد — روی آیکون Fanotech Recorder کلیک کنید');
       }
       return { ok: true };
     }

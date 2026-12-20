@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Fanotch Class Recorder">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Fanotech Class Recorder">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#172a22"/>
@@ -111,15 +111,15 @@
   </g>
   <g font-family="Vazirmatn, 'Segoe UI', Tahoma, sans-serif">
     <text x="1016" y="122" text-anchor="start" direction="rtl" font-size="72" font-weight="700" fill="#ffffff" letter-spacing="-1">فنوتک</text>
-    <text x="1016" y="152" text-anchor="end" font-size="15.5" font-weight="700" fill="#8ea79b" letter-spacing="2.6" direction="ltr">Fanotch Class Recorder</text>
+    <text x="1016" y="152" text-anchor="end" font-size="15.5" font-weight="700" fill="#8ea79b" letter-spacing="2.6" direction="ltr">Fanotech Class Recorder</text>
     <text x="1016" y="194" text-anchor="start" direction="rtl" font-size="18" fill="#d3e2da">ضبط کلاس‌های آنلاین فنوتک، با کیفیت و بیتریت دلخواه</text>
     <g>
     <rect x="826" y="226" width="190" height="36" rx="18" fill="rgba(3,179,110,0.15)" stroke="rgba(3,179,110,0.5)" stroke-width="1.2"/>
     <text x="921" y="250" text-anchor="middle" direction="rtl" font-size="14.5" font-weight="700" fill="#2bd08f">کیفیت 144p تا 1080p</text>
     <rect x="698" y="226" width="118" height="36" rx="18" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
     <text x="757" y="250" text-anchor="middle" direction="rtl" font-size="14.5" font-weight="700" fill="#cfdcd5">WebM / MP4</text>
-    <rect x="420" y="226" width="268" height="36" rx="18" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
-    <text x="554" y="250" text-anchor="middle" direction="rtl" font-size="13.5" font-weight="700" fill="#cfdcd5">Chrome · Edge · Firefox · v1.0.0</text>
+    <rect x="460" y="226" width="228" height="36" rx="18" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+    <text x="574" y="250" text-anchor="middle" direction="rtl" font-size="14.5" font-weight="700" fill="#cfdcd5">Chrome / Edge · Manifest V3</text>
     </g>
   </g>
 </svg>

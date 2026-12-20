@@ -1,11 +1,11 @@
 {
-  "name": "fanotch-recorder",
+  "name": "fanotech-recorder",
   "version": "1.0.0",
   "private": true,
-  "description": "Fanotch Class Recorder — browser extension (Chromium + Firefox editions) to record Fanotch online classes with selectable quality and bitrate.",
+  "description": "Fanotech Class Recorder — browser extension (Chromium + Firefox editions) to record Fanotech online classes with selectable quality and bitrate.",
   "license": "MIT",
   "author": "Arman Az (ArmanAZ44)",
-  "homepage": "https://github.com/ArmanAZ44/Fanotch-Recorder",
+  "homepage": "https://github.com/ArmanAZ44/Fanotech-Recorder",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test"

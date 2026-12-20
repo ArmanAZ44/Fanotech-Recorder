@@ -1,11 +1,11 @@
-# آموزش نصب Fanotch Class Recorder — نسخه ۱٫۰٫۰
+# آموزش نصب Fanotech Class Recorder — نسخه ۱٫۰٫۰
 
 این راهنما نصب هر دو نسخهٔ افزونه را گام‌به‌گام توضیح می‌دهد:
 
-- **نسخه کروم / اج / بریو / اپرا** (بستهٔ `fanotch-recorder-chrome-edge-v1.0.0.zip`)
-- **نسخه فایرفاکس** (فایل `fanotch-recorder-firefox-v1.0.0.xpi` یا `fanotch-recorder-firefox-v1.0.0.zip`)
+- **نسخه کروم / اج / بریو / اپرا** (بستهٔ `fanotech-recorder-chrome-edge-v1.0.0.zip`)
+- **نسخه فایرفاکس** (فایل `fanotech-recorder-firefox-v1.0.0.xpi` یا `fanotech-recorder-firefox-v1.0.0.zip`)
 
-هر دو فایل از بخش [Releases](https://github.com/ArmanAZ44/Fanotch-Recorder/releases/latest) قابل دانلود هستند. اگر مشکلی در نصب داشتید، در [کانال تلگرام](https://t.me/ArmanAZPC) یا بخش [Issues](https://github.com/ArmanAZ44/Fanotch-Recorder/issues) مطرح کنید.
+هر دو فایل از بخش [Releases](https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest) قابل دانلود هستند. اگر مشکلی در نصب داشتید، در [کانال تلگرام](https://t.me/ArmanAZPC) یا بخش [Issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues) مطرح کنید.
 
 ---
 
@@ -18,8 +18,8 @@
 
 ### مراحل
 
-1. فایل **`fanotch-recorder-chrome-edge-v1.0.0.zip`** را دانلود کنید.
-2. فایل ZIP را از حالت فشرده خارج کنید (راست‌کلیک → Extract All). پوشه‌ای با نام `fanotch-recorder-chrome-edge-v1.0.0` ساخته می‌شود که فایل `manifest.json` داخل آن است.
+1. فایل **`fanotech-recorder-chrome-edge-v1.0.0.zip`** را دانلود کنید.
+2. فایل ZIP را از حالت فشرده خارج کنید (راست‌کلیک → Extract All). پوشه‌ای با نام `fanotech-recorder-chrome-edge-v1.0.0` ساخته می‌شود که فایل `manifest.json` داخل آن است.
    > پوشه را بعد از نصب حذف یا جابه‌جا نکنید؛ کروم افزونه را از همان پوشه بارگذاری می‌کند.
 3. در مرورگر، نوار آدرس را انتخاب کنید و بروید به:
    - کروم: `chrome://extensions`
@@ -28,13 +28,13 @@
    - اپرا: `opera://extensions`
 4. کلید **Developer mode** (حالت توسعه‌دهنده) را در گوشهٔ صفحه روشن کنید.
 5. روی **Load unpacked** (بارگذاری افزونهٔ بازشده) کلیک کنید.
-6. پوشهٔ `fanotch-recorder-chrome-edge-v1.0.0` (پوشه‌ای که `manifest.json` در آن است) را انتخاب کنید.
+6. پوشهٔ `fanotech-recorder-chrome-edge-v1.0.0` (پوشه‌ای که `manifest.json` در آن است) را انتخاب کنید.
 7. افزونه نصب می‌شود و صفحهٔ تنظیمات با پیام «افزونه با موفقیت نصب شد» باز می‌شود.
-8. روی آیکون پازل کنار نوار آدرس کلیک کنید و کنار **Fanotch Class Recorder** روی آیکون Pin (سنجاق) بزنید تا همیشه روی نوار ابزار دیده شود.
+8. روی آیکون پازل کنار نوار آدرس کلیک کنید و کنار **Fanotech Class Recorder** روی آیکون Pin (سنجاق) بزنید تا همیشه روی نوار ابزار دیده شود.
 
 ### بررسی نصب
 
-- در `chrome://extensions` باید کارت **Fanotch Class Recorder** با نسخهٔ **1.0.0** دیده شود.
+- در `chrome://extensions` باید کارت **Fanotech Class Recorder** با نسخهٔ **1.0.0** دیده شود.
 - با باز کردن پاپ‌آپ، در پایین آن ساعت و تاریخ شمسی ایران و دکمه‌های **کانال تلگرام** و **گیت‌هاب** نمایش داده می‌شود.
 
 ### به‌روزرسانی نسخه کروم/اج
@@ -61,15 +61,15 @@
 
 ### روش الف — نصب موقت (سریع، روی همه نسخه‌های فایرفاکس)
 
-1. فایل **`fanotch-recorder-firefox-v1.0.0.xpi`** (یا `fanotch-recorder-firefox-v1.0.0.zip`) را دانلود کنید.
+1. فایل **`fanotech-recorder-firefox-v1.0.0.xpi`** (یا `fanotech-recorder-firefox-v1.0.0.zip`) را دانلود کنید.
 2. در نوار آدرس فایرفاکس این آدرس را باز کنید:
    ```text
    about:debugging#/runtime/this-firefox
    ```
 3. روی دکمهٔ **Load Temporary Add-on…** (بارگذاری افزونهٔ موقت) کلیک کنید.
-4. فایل `fanotch-recorder-firefox-v1.0.0.xpi` را انتخاب کنید.
+4. فایل `fanotech-recorder-firefox-v1.0.0.xpi` را انتخاب کنید.
    - اگر از فایل ZIP استفاده می‌کنید، ابتدا آن را استخراج کنید و در پنجرهٔ باز شده فایل `manifest.json` را انتخاب کنید.
-5. افزونه بلافاصله نصب می‌شود. روی آیکون پازل در نوار ابزار کلیک کنید و **Fanotch Recorder** را Pin کنید.
+5. افزونه بلافاصله نصب می‌شود. روی آیکون پازل در نوار ابزار کلیک کنید و **Fanotech Recorder** را Pin کنید.
 6. صفحهٔ تنظیمات با پیام خوش‌آمدگویی باز می‌شود؛ نسخهٔ نمایش‌داده‌شده در پایین صفحه `v1.0.0` است.
 
 > **توجه:** نصب موقت تا زمانی که فایرفاکس باز است باقی می‌ماند. با بستن کامل فایرفاکس، افزونه حذف می‌شود و باید مراحل ۲ تا ۵ را دوباره انجام دهید.
@@ -82,7 +82,7 @@
 
 1. یکی از نسخه‌های Firefox Developer Edition، Nightly یا ESR را نصب کنید.
 2. در نوار آدرس `about:config` را باز کنید و بررسی کنید که مقدار `xpinstall.signatures.required` برابر `false` باشد (در این نسخه‌ها معمولاً از قبل `false` است؛ در غیر این صورت روی آن دوبار کلیک کنید تا `false` شود).
-3. فایل `fanotch-recorder-firefox-v1.0.0.xpi` را باز کنید یا از منوی فایرفاکس به `about:addons` → دکمهٔ چرخ‌دنده → **Install Add-on From File…** بروید و فایل XPI را انتخاب کنید.
+3. فایل `fanotech-recorder-firefox-v1.0.0.xpi` را باز کنید یا از منوی فایرفاکس به `about:addons` → دکمهٔ چرخ‌دنده → **Install Add-on From File…** بروید و فایل XPI را انتخاب کنید.
 4. افزونه به‌صورت دائمی نصب می‌شود و بعد از بستن و باز کردن فایرفاکس باقی می‌ماند.
 
 **راه ۲ — امضای رسمی از Mozilla (Addons.mozilla.org):**
@@ -91,7 +91,7 @@
 
 ### بررسی نصب نسخه فایرفاکس
 
-- در `about:debugging#/runtime/this-firefox` کارت **Fanotch Class Recorder (Firefox)** با نسخهٔ **1.0.0** دیده می‌شود.
+- در `about:debugging#/runtime/this-firefox` کارت **Fanotech Class Recorder (Firefox)** با نسخهٔ **1.0.0** دیده می‌شود.
 - در پاپ‌آپ، گزینهٔ **MP4 غیرفعال** است (خروجی فایرفاکس WebM با VP8/Opus است) و در پایین آن ساعت و تاریخ شمسی ایران و دکمه‌های تلگرام و گیت‌هاب نمایش داده می‌شود.
 - با زدن «شروع ضبط کلاس»، پنجرهٔ ضبط باز می‌شود و پس از انتخاب تب کلاس، ضبط آغاز می‌شود.
 
@@ -114,8 +114,8 @@
 پیش‌نیاز: [Node.js](https://nodejs.org) نسخه ۱۸ به بالا (تست شده با ۲۲).
 
 ```bash
-git clone https://github.com/ArmanAZ44/Fanotch-Recorder.git
-cd Fanotch-Recorder
+git clone https://github.com/ArmanAZ44/Fanotech-Recorder.git
+cd Fanotech-Recorder
 node scripts/build.mjs
 ```
 
@@ -123,9 +123,9 @@ node scripts/build.mjs
 
 | فایل | کاربرد |
 |---|---|
-| `dist/fanotch-recorder-chrome-edge-v1.0.0.zip` | نسخه کروم / اج / بریو / اپرا |
-| `dist/fanotch-recorder-firefox-v1.0.0.zip` | نسخه فایرفاکس (ZIP) |
-| `dist/fanotch-recorder-firefox-v1.0.0.xpi` | نسخه فایرفاکس (فایل نصب XPI) |
+| `dist/fanotech-recorder-chrome-edge-v1.0.0.zip` | نسخه کروم / اج / بریو / اپرا |
+| `dist/fanotech-recorder-firefox-v1.0.0.zip` | نسخه فایرفاکس (ZIP) |
+| `dist/fanotech-recorder-firefox-v1.0.0.xpi` | نسخه فایرفاکس (فایل نصب XPI) |
 | `dist/chromium/` و `dist/firefox/` | پوشه‌های بازشده برای Load unpacked / Load Temporary Add-on |
 
 اجرای تست‌های خودکار:
@@ -145,6 +145,6 @@ python -m http.server 8765
 ## ۴) پیوندها
 
 - **کانال تلگرام:** [t.me/ArmanAZPC](https://t.me/ArmanAZPC)
-- **گیت‌هاب:** [github.com/ArmanAZ44/Fanotch-Recorder](https://github.com/ArmanAZ44/Fanotch-Recorder)
-- **نسخه‌های نصبی:** [Releases](https://github.com/ArmanAZ44/Fanotch-Recorder/releases/latest)
-- **گزارش مشکل:** [Issues](https://github.com/ArmanAZ44/Fanotch-Recorder/issues)
+- **گیت‌هاب:** [github.com/ArmanAZ44/Fanotech-Recorder](https://github.com/ArmanAZ44/Fanotech-Recorder)
+- **نسخه‌های نصبی:** [Releases](https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest)
+- **گزارش مشکل:** [Issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues)

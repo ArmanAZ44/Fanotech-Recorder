@@ -1,12 +1,12 @@
 /*
- * Fanotch Class Recorder (Firefox edition) — popup UI
+ * Fanotech Class Recorder (Firefox edition) — popup UI
  * Firefox has no tabCapture/offscreen APIs: "start" opens the dedicated recorder window
  * (recorder.html) where the user picks the class tab/screen and recording runs.
  */
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   const $ = function (id) { return document.getElementById(id); };
 
   const els = {};

@@ -1,12 +1,12 @@
 /*
- * Fanotch Class Recorder — content script
+ * Fanotech Class Recorder — content script
  * Watches the page URL (including SPA navigations) and tells the service worker when
  * the user is on a class page, so the toolbar icon shows a "class detected" badge.
  */
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   if (!F) return;
 
   let patterns = F.DEFAULT_PATTERNS.slice();

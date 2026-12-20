@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/banner.svg" alt="Fanotch Class Recorder" width="100%">
+  <img src="docs/banner.svg" alt="Fanotech Class Recorder" width="100%">
 </div>
 
 <div align="center">
@@ -13,14 +13,14 @@
 
 <br>
 
-<a href="https://github.com/ArmanAZ44/Fanotch-Recorder/releases/latest">
+<a href="https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest">
   <img src="https://img.shields.io/badge/Download-v1.0.0-03b36e?style=for-the-badge&logo=github&logoColor=white" alt="Download v1.0.0">
 </a>
 <a href="https://t.me/ArmanAZPC">
   <img src="https://img.shields.io/badge/Telegram-ArmanAZPC-29a1d9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel">
 </a>
-<a href="https://github.com/ArmanAZ44/Fanotch-Recorder">
-  <img src="https://img.shields.io/badge/GitHub-Fanotch--Recorder-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository">
+<a href="https://github.com/ArmanAZ44/Fanotech-Recorder">
+  <img src="https://img.shields.io/badge/GitHub-Fanotech--Recorder-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository">
 </a>
 
 </div>
@@ -29,7 +29,7 @@
   افزونه مرورگر برای ضبط کلاس‌های آنلاین <a href="https://fanotech.ir">فنوتک</a> با انتخاب آزاد کیفیت تصویر (144p تا 1080p) و بیتریت (ضعیف، متوسط، قوی) — با دو نسخهٔ جداگانه برای کروم/اج/سایر مرورگرها و فایرفاکس
 </p>
 
-> **نسخه ۱٫۰٫۰ (پایدار):** نسخهٔ اول به‌طور کامل منتشر شد. اگر با خطا یا مشکلی روبه‌رو شدید، از بخش [Issues](https://github.com/ArmanAZ44/Fanotch-Recorder/issues) گزارش دهید. تازه‌ترین خبرها را هم در [کانال تلگرام](https://t.me/ArmanAZPC) دنبال کنید.
+> **نسخه ۱٫۰٫۰ (پایدار):** نسخهٔ اول به‌طور کامل منتشر شد. اگر با خطا یا مشکلی روبه‌رو شدید، از بخش [Issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues) گزارش دهید. تازه‌ترین خبرها را هم در [کانال تلگرام](https://t.me/ArmanAZPC) دنبال کنید.
 
 ---
 
@@ -39,7 +39,7 @@
 
 | ویژگی | نسخه کروم / اج / بریو / اپرا | نسخه فایرفاکس |
 |---|---|---|
-| فایل نصبی | `fanotch-recorder-chrome-edge-v1.0.0.zip` | `fanotch-recorder-firefox-v1.0.0.xpi` (یا `.zip`) |
+| فایل نصبی | `fanotech-recorder-chrome-edge-v1.0.0.zip` | `fanotech-recorder-firefox-v1.0.0.xpi` (یا `.zip`) |
 | موتور ضبط | `tabCapture` + سند Offscreen — ضبط مستقیم تب در پس‌زمینه | پنجرهٔ ضبط اختصاصی + `getDisplayMedia` (انتخاب تب/پنجره/صفحه) |
 | صدا | صدای مستقیم تب (استریو) | میکروفون یا ورودی صوتی سیستم (مثلاً Stereo Mix) |
 | فرمت خروجی | WebM (VP9/VP8 + Opus) و MP4 آزمایشی | WebM (VP8 + Opus) |
@@ -103,7 +103,7 @@
 - **مناسب کلاس‌های طولانی:** داده‌ها حین ضبط به‌صورت تکه‌های یک‌ثانیه‌ای در IndexedDB ذخیره می‌شوند تا مصرف رم بالا نرود.
 - **دانلود خودکار:** پس از توقف، صفحه دانلود باز می‌شود و فایل نهایی ساخته و دانلود می‌شود؛ امکان دانلود مجدد و حذف از حافظه مرورگر هم وجود دارد.
 - **تاریخ و ساعت شمسی به وقت ایران:** نام فایل با تاریخ هجری شمسی و ساعت تهران ساخته می‌شود (مثلاً `class_1405-09-29_17-42_720p_medium.webm`)، صفحه دانلود زمان دقیق ضبط را با تقویم شمسی نمایش می‌دهد، فهرست ضبط‌های اخیر تاریخ شمسی دارد و در پایین پاپ‌آپ و پنجره ضبط، ساعت و تاریخ شمسی ایران به‌صورت زنده نمایش داده می‌شود.
-- **دکمه‌های تلگرام و گیت‌هاب:** در پاپ‌آپ، صفحه تنظیمات و صفحه دانلود، دکمه‌های «کانال تلگرام» (`t.me/ArmanAZPC`) و «گیت‌هاب» (`github.com/ArmanAZ44/Fanotch-Recorder`) قرار دارد که در تب جدید باز می‌شوند.
+- **دکمه‌های تلگرام و گیت‌هاب:** در پاپ‌آپ، صفحه تنظیمات و صفحه دانلود، دکمه‌های «کانال تلگرام» (`t.me/ArmanAZPC`) و «گیت‌هاب» (`github.com/ArmanAZ44/Fanotech-Recorder`) قرار دارد که در تب جدید باز می‌شوند.
 - **رابط کاربری فارسی و راست‌به‌چپ** با فونت وزیرمتن (داخل افزونه) و تم تیره هماهنگ با سایت.
 - **نسخهٔ مجزای فایرفاکس** با نصب آسان و راهنمای اختصاصی.
 
@@ -125,29 +125,29 @@ class_1405-09-29_17-42_720p_medium.webm
 
 ### نسخه کروم / اج / بریو / اپرا (Chromium)
 
-1. فایل `fanotch-recorder-chrome-edge-v1.0.0.zip` را از بخش [Releases](../../releases/latest) دانلود و از حالت فشرده خارج کنید.
+1. فایل `fanotech-recorder-chrome-edge-v1.0.0.zip` را از بخش [Releases](../../releases/latest) دانلود و از حالت فشرده خارج کنید.
 2. در مرورگر به آدرس `chrome://extensions` (در اج: `edge://extensions`) بروید.
 3. کلید **Developer mode** (حالت توسعه‌دهنده) را روشن کنید.
-4. روی **Load unpacked** کلیک کنید و پوشهٔ استخراج‌شده (`fanotch-recorder-chrome-edge-v1.0.0` که `manifest.json` در آن است) را انتخاب کنید.
+4. روی **Load unpacked** کلیک کنید و پوشهٔ استخراج‌شده (`fanotech-recorder-chrome-edge-v1.0.0` که `manifest.json` در آن است) را انتخاب کنید.
 5. پس از نصب، صفحه تنظیمات و راهنمای افزونه به‌صورت خودکار باز می‌شود. افزونه را روی نوار ابزار Pin کنید.
 
 > **پیش‌نیاز:** کروم یا اج نسخه ۱۱۶ به بالا.
 
 ### نصب نسخه فایرفاکس
 
-1. فایل `fanotch-recorder-firefox-v1.0.0.xpi` (یا `fanotch-recorder-firefox-v1.0.0.zip`) را از بخش [Releases](../../releases/latest) دانلود کنید.
+1. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را از بخش [Releases](../../releases/latest) دانلود کنید.
 2. در نوار آدرس فایرفاکس این آدرس را باز کنید: `about:debugging#/runtime/this-firefox`
 3. روی **Load Temporary Add-on…** کلیک کنید.
-4. فایل `fanotch-recorder-firefox-v1.0.0.xpi` را انتخاب کنید (اگر از ZIP استفاده می‌کنید، ابتدا آن را استخراج کنید و `manifest.json` داخل آن را انتخاب کنید).
-5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotch Recorder را Pin کنید.
+4. فایل `fanotech-recorder-firefox-v1.0.0.xpi` را انتخاب کنید (اگر از ZIP استفاده می‌کنید، ابتدا آن را استخراج کنید و `manifest.json` داخل آن را انتخاب کنید).
+5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotech Recorder را Pin کنید.
 
 > **نکته مهم:** نصب از طریق `about:debugging` موقت است و با بستن فایرفاکس از بین می‌رود. برای نصب دائمی، افزونه باید توسط Mozilla امضا شود (انتشار در AMO) یا از **Firefox Developer Edition / Nightly / ESR** با غیرفعال‌کردن `xpinstall.signatures.required` در `about:config` استفاده کنید و سپس فایل XPI را از `about:addons` → چرخ‌دنده → **Install Add-on From File…** نصب کنید. جزئیات کامل در [INSTALL.md](INSTALL.md).
 
 ### ساخت از سورس
 
 ```bash
-git clone https://github.com/ArmanAZ44/Fanotch-Recorder.git
-cd Fanotch-Recorder
+git clone https://github.com/ArmanAZ44/Fanotech-Recorder.git
+cd Fanotech-Recorder
 node scripts/build.mjs
 ```
 
@@ -230,7 +230,7 @@ python -m http.server 8765
 ## ساختار پروژه
 
 ```text
-Fanotch-Recorder/
+Fanotech-Recorder/
 ├── manifest.json            تنظیمات نسخه کروم/اج (Manifest V3)
 ├── background.js            هماهنگ‌کننده کروم: وضعیت، Badge، ساخت offscreen، باز کردن صفحه دانلود
 ├── offscreen.html/js        موتور ضبط کروم: tabCapture → مقیاس‌بندی تصویر → MediaRecorder → IndexedDB
@@ -288,9 +288,9 @@ node --test                 # اجرای تست‌های خودکار
 ## پیوندها
 
 - **کانال تلگرام:** [t.me/ArmanAZPC](https://t.me/ArmanAZPC)
-- **مخزن گیت‌هاب:** [github.com/ArmanAZ44/Fanotch-Recorder](https://github.com/ArmanAZ44/Fanotch-Recorder)
-- **نسخه‌های نصبی (Releases):** [github.com/ArmanAZ44/Fanotch-Recorder/releases](https://github.com/ArmanAZ44/Fanotch-Recorder/releases)
-- **گزارش مشکل:** [github.com/ArmanAZ44/Fanotch-Recorder/issues](https://github.com/ArmanAZ44/Fanotch-Recorder/issues)
+- **مخزن گیت‌هاب:** [github.com/ArmanAZ44/Fanotech-Recorder](https://github.com/ArmanAZ44/Fanotech-Recorder)
+- **نسخه‌های نصبی (Releases):** [github.com/ArmanAZ44/Fanotech-Recorder/releases](https://github.com/ArmanAZ44/Fanotech-Recorder/releases)
+- **گزارش مشکل:** [github.com/ArmanAZ44/Fanotech-Recorder/issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues)
 
 ## گزارش مشکل و مشارکت
 

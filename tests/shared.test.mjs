@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = {};
 new Function('globalThis', fs.readFileSync(path.join(ROOT, 'shared.js'), 'utf8'))(sandbox);
-const F = sandbox.Fanotch;
+const F = sandbox.Fanotech;
 
 const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 const toEn = (s) => String(s).replace(/[۰-۹]/g, (d) => String(PERSIAN_DIGITS.indexOf(d)));
@@ -235,7 +235,7 @@ test('pickMime / extFromMime', () => {
 
 test('social links point to the Telegram channel and GitHub repository', () => {
   assert.equal(F.LINKS.telegram, 'https://t.me/ArmanAZPC');
-  assert.equal(F.LINKS.github, 'https://github.com/ArmanAZ44/Fanotch-Recorder');
-  assert.equal(F.LINKS.issues, 'https://github.com/ArmanAZ44/Fanotch-Recorder/issues');
-  assert.equal(F.LINKS.releases, 'https://github.com/ArmanAZ44/Fanotch-Recorder/releases/latest');
+  assert.equal(F.LINKS.github, 'https://github.com/ArmanAZ44/Fanotech-Recorder');
+  assert.equal(F.LINKS.issues, 'https://github.com/ArmanAZ44/Fanotech-Recorder/issues');
+  assert.equal(F.LINKS.releases, 'https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest');
 });

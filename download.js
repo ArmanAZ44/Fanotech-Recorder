@@ -1,11 +1,11 @@
 /*
- * Fanotch Class Recorder — download page
+ * Fanotech Class Recorder — download page
  * Builds the final file from the chunks stored in IndexedDB and starts the browser download.
  */
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   const $ = function (id) { return document.getElementById(id); };
 
   const params = new URLSearchParams(location.search);
@@ -41,7 +41,7 @@
     renderMeta();
     $('loadingCard').hidden = true;
     $('fileCard').hidden = false;
-    document.title = (meta.name || 'دانلود ضبط کلاس') + ' — Fanotch Recorder';
+    document.title = (meta.name || 'دانلود ضبط کلاس') + ' — Fanotech Recorder';
 
     if (auto) startDownload();
   }

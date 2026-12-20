@@ -1,5 +1,5 @@
 /*
- * Fanotch Class Recorder (Firefox edition) — recorder window engine
+ * Fanotech Class Recorder (Firefox edition) — recorder window engine
  *
  * Firefox has no tabCapture/offscreen APIs and its getDisplayMedia() has no audio capture, so:
  *   - video: the user picks the class tab/window/screen in the Firefox share dialog
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   const $ = function (id) { return document.getElementById(id); };
 
   const els = {};
@@ -301,11 +301,11 @@
       const blob = ev.data;
       s.idbChain = s.idbChain
         .then(function () { return F.idbAddChunk(s.recordingId, seq, blob); })
-        .catch(function (e) { console.warn('[Fanotch] chunk persist failed:', e); });
+        .catch(function (e) { console.warn('[Fanotech] chunk persist failed:', e); });
     };
     recorder.onerror = function (ev) {
       const e = ev && ev.error;
-      console.warn('[Fanotch] recorder error:', e);
+      console.warn('[Fanotech] recorder error:', e);
       s.error = (e && e.message) || 'خطای ضبط‌کننده';
       stopInternal(s);
     };
@@ -460,7 +460,7 @@
       engine: 'firefox',
     };
 
-    try { await F.idbSaveRecording(meta); } catch (e) { console.warn('[Fanotch] saving metadata failed:', e); }
+    try { await F.idbSaveRecording(meta); } catch (e) { console.warn('[Fanotech] saving metadata failed:', e); }
     if (sess === s) sess = null;
     state = { status: 'idle' };
     showSaving();

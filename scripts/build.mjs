@@ -1,11 +1,11 @@
 /*
- * Fanotch Class Recorder — build script
+ * Fanotech Class Recorder — build script
  *
  *   node scripts/build.mjs
  *
  * Produces two separate packages in dist/:
- *   - fanotch-recorder-chrome-edge-v<version>.zip   (Chrome, Edge, Brave, Opera, ... — Manifest V3 + offscreen)
- *   - fanotch-recorder-firefox-v<version>.zip/.xpi  (Firefox edition — background page + recorder window)
+ *   - fanotech-recorder-chrome-edge-v<version>.zip   (Chrome, Edge, Brave, Opera, ... — Manifest V3 + offscreen)
+ *   - fanotech-recorder-firefox-v<version>.zip/.xpi  (Firefox edition — background page + recorder window)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,12 +135,12 @@ function build() {
   }
 
   /* ---------- archives ---------- */
-  const chromeZipName = `fanotch-recorder-chrome-edge-v${version}.zip`;
-  const firefoxZipName = `fanotch-recorder-firefox-v${version}.zip`;
-  const firefoxXpiName = `fanotch-recorder-firefox-v${version}.xpi`;
+  const chromeZipName = `fanotech-recorder-chrome-edge-v${version}.zip`;
+  const firefoxZipName = `fanotech-recorder-firefox-v${version}.zip`;
+  const firefoxXpiName = `fanotech-recorder-firefox-v${version}.xpi`;
 
   const chromeEntries = collectFiles(CHROME_DIR).map((e) => ({
-    name: `fanotch-recorder-chrome-edge-v${version}/${e.name}`,
+    name: `fanotech-recorder-chrome-edge-v${version}/${e.name}`,
     data: e.data,
   }));
   writeZip(path.join(DIST, chromeZipName), chromeEntries);

@@ -1,4 +1,4 @@
-Fanotch Class Recorder — نسخه فایرفاکس (v1.0.0)
+Fanotech Class Recorder — نسخه فایرفاکس (v1.0.0)
 ====================================================
 
 این نسخه مخصوص فایرفاکس است و با نسخه کروم/اج/سایر مرورگرها متفاوت است:
@@ -14,12 +14,12 @@ Fanotch Class Recorder — نسخه فایرفاکس (v1.0.0)
    about:debugging#/runtime/this-firefox
 3. روی دکمه «Load Temporary Add-on…» (بارگذاری افزونه موقت) کلیک کنید.
 4. فایل manifest.json را از پوشه استخراج‌شده انتخاب کنید (یا مستقیم فایل XPI را انتخاب کنید).
-5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotch Recorder را Pin کنید.
+5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotech Recorder را Pin کنید.
 
 نکته: نصب موقت با بستن فایرفاکس از بین می‌رود. برای نصب دائمی، افزونه باید توسط Mozilla امضا شود
 (انتشار در addons.mozilla.org) یا از Firefox Developer Edition / Nightly / ESR با غیرفعال‌کردن
 xpinstall.signatures.required استفاده کنید. راهنمای کامل در README مخزن گیت‌هاب آمده است:
-https://github.com/ArmanAZ44/Fanotch-Recorder#نصب-نسخه-فایرفاکس
+https://github.com/ArmanAZ44/Fanotech-Recorder#نصب-نسخه-فایرفاکس
 
 کانال تلگرام: https://t.me/ArmanAZPC
-گیت‌هاب: https://github.com/ArmanAZ44/Fanotch-Recorder
+گیت‌هاب: https://github.com/ArmanAZ44/Fanotech-Recorder

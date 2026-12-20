@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Fanotch Class Recorder (Firefox)",
-  "short_name": "Fanotch Recorder",
+  "name": "Fanotech Class Recorder (Firefox)",
+  "short_name": "Fanotech Recorder",
   "version": "1.0.0",
   "description": "ضبط کلاس‌های آنلاین فنوتک در فایرفاکس با کیفیت و بیتریت دلخواه (144p تا 1080p)",
   "author": "Arman Az (ArmanAZ44)",
-  "homepage_url": "https://github.com/ArmanAZ44/Fanotch-Recorder",
+  "homepage_url": "https://github.com/ArmanAZ44/Fanotech-Recorder",
   "browser_specific_settings": {
     "gecko": {
-      "id": "fanotch-recorder@armanaz44.github.io",
+      "id": "fanotech-recorder@armanaz44.github.io",
       "strict_min_version": "115.0",
       "data_collection_permissions": {
         "required": ["none"]
@@ -22,7 +22,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Fanotch Class Recorder (Firefox)",
+    "default_title": "Fanotech Class Recorder (Firefox)",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

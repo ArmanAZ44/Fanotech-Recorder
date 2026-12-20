@@ -15,7 +15,7 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const json = (rel) => JSON.parse(read(rel));
 
 const TELEGRAM = 'https://t.me/ArmanAZPC';
-const GITHUB = 'https://github.com/ArmanAZ44/Fanotch-Recorder';
+const GITHUB = 'https://github.com/ArmanAZ44/Fanotech-Recorder';
 
 test('Chromium manifest is valid and points to existing files', () => {
   const m = json('manifest.json');

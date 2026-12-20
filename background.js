@@ -1,15 +1,15 @@
 /*
- * Fanotch Class Recorder — service worker (coordinator)
+ * Fanotech Class Recorder — service worker (coordinator)
  * Keeps the recording state in chrome.storage.session, creates the offscreen document,
  * sets the toolbar badge and opens the download page when a recording is finished.
  */
 importScripts('shared.js');
 
-const F = globalThis.Fanotch;
+const F = globalThis.Fanotech;
 const OFFSCREEN_PATH = 'offscreen.html';
 const STATE_KEY = 'recState';
 const LAST_ERROR_KEY = 'lastError';
-const DEFAULT_TITLE = 'Fanotch Class Recorder';
+const DEFAULT_TITLE = 'Fanotech Class Recorder';
 
 let creatingOffscreen = null;
 
@@ -147,7 +147,7 @@ async function startRecording(msg) {
   };
   await setState(state);
   try { await chrome.storage.session.remove(LAST_ERROR_KEY); } catch (e) {}
-  await setBadge(msg.tabId, 'REC', '#e5484d', 'Fanotch Recorder — در حال ضبط');
+  await setBadge(msg.tabId, 'REC', '#e5484d', 'Fanotech Recorder — در حال ضبط');
   return { ok: true, state: state };
 }
 
@@ -160,7 +160,7 @@ async function stopRecording() {
   // RECORDING_READY can never be overwritten by a late "saving" state.
   const state = Object.assign({}, cur, { status: 'saving' });
   await setState(state);
-  await setBadge(cur.tabId, 'REC', '#f59e0b', 'Fanotch Recorder — در حال ذخیره‌سازی فایل');
+  await setBadge(cur.tabId, 'REC', '#f59e0b', 'Fanotech Recorder — در حال ذخیره‌سازی فایل');
   try {
     await chrome.runtime.sendMessage({ to: 'offscreen', type: 'stop' });
   } catch (e) {
@@ -180,7 +180,7 @@ async function pauseRecording() {
   } catch (e) {}
   const state = Object.assign({}, cur, { status: 'paused', pausedAt: Date.now() });
   await setState(state);
-  await setBadge(cur.tabId, 'II', '#f59e0b', 'Fanotch Recorder — ضبط موقتاً متوقف است');
+  await setBadge(cur.tabId, 'II', '#f59e0b', 'Fanotech Recorder — ضبط موقتاً متوقف است');
   return { ok: true, state: state };
 }
 
@@ -197,7 +197,7 @@ async function resumeRecording() {
     pausedTotal: (cur.pausedTotal || 0) + Math.max(0, now - (cur.pausedAt || now)),
   });
   await setState(state);
-  await setBadge(cur.tabId, 'REC', '#e5484d', 'Fanotch Recorder — در حال ضبط');
+  await setBadge(cur.tabId, 'REC', '#e5484d', 'Fanotech Recorder — در حال ضبط');
   return { ok: true, state: state };
 }
 
@@ -287,7 +287,7 @@ async function handleBackground(msg, sender) {
       const cur = await getState();
       const isRecTab = cur.status !== 'idle' && cur.tabId === sender.tab.id;
       if (!isRecTab) {
-        await setBadge(sender.tab.id, '●', '#f59e0b', 'کلاس شناسایی شد — روی آیکون Fanotch Recorder کلیک کنید');
+        await setBadge(sender.tab.id, '●', '#f59e0b', 'کلاس شناسایی شد — روی آیکون Fanotech Recorder کلیک کنید');
       }
       return { ok: true };
     }

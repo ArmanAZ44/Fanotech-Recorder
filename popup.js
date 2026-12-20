@@ -1,10 +1,10 @@
 /*
- * Fanotch Class Recorder — popup UI
+ * Fanotech Class Recorder — popup UI
  */
 (function () {
   'use strict';
 
-  const F = globalThis.Fanotch;
+  const F = globalThis.Fanotech;
   const $ = function (id) { return document.getElementById(id); };
 
   const els = {};
