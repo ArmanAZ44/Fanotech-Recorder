@@ -95,8 +95,9 @@
    - **On your own (unlisted):** Mozilla فقط فایل XPI را امضا می‌کند و آن را از Developer Hub دانلود می‌کنید تا خودتان توزیع کنید (بدون نمایش عمومی در فروشگاه).
 3. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را بارگذاری کنید و مراحل را تا پایان ادامه دهید. حداقل نسخهٔ Firefox در مانیفست `115.0` است و در AMO قابل انتخاب است.
 
-> **مهم — دربارهٔ خطای `admin_install_only` در AMO:**
-> پیام خطای `"/browser_specific_settings/gecko/admin_install_only" property must be set to "true"` / `The "admin_install_only" property must be set to "true" in an enterprise add-on` **فقط** زمانی نمایش داده می‌شود که در AMO گزینهٔ **An enterprise add-on** (یا در صفحهٔ Validate گزینهٔ Enterprise) انتخاب شده باشد. آن کانال مخصوص افزونه‌های سازمانی فایرفاکس است و کلید `browser_specific_settings.gecko.admin_install_only: true` را الزامی می‌کند؛ افزودن این کلید باعث می‌شود افزونه فقط از طریق سیاست‌های سازمانی (Firefox for Enterprise Policies) قابل نصب باشد و در ثبت عادی فروشگاه هم با خطای `The "admin_install_only" property is reserved` رد شود. به همین دلیل این کلید عمداً در مانیفست این افزونه قرار داده نشده است. برای ثبت در فروشگاه کافی است **On this site** یا **On your own** انتخاب شود؛ مانیفست فعلی همهٔ کلیدهای لازم (`id`، `strict_min_version` و `data_collection_permissions.required: ["none"]`) را دارد و اعتبارسنجی AMO در کانال‌های listed و unlisted بدون خطا انجام می‌شود.
+> **مهم — انتشار در کانال Enterprise فروشگاه Mozilla (AMO):**
+> این بسته کلید `browser_specific_settings.gecko.admin_install_only: true` را در مانیفست دارد؛ بنابراین در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **An enterprise add-on** را انتخاب کنید. با همین کلید، خطای `"/browser_specific_settings/gecko/admin_install_only" property must be set to "true"` / `The "admin_install_only" property must be set to "true" in an enterprise add-on` برطرف می‌شود و اعتبارسنجی کانال Enterprise بدون خطا انجام می‌شود. کلیدهای `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` هم در مانیفست حفظ شده‌اند.
+> **توجه:** کلید `admin_install_only: true` مخصوص انتشار سازمانی است؛ فایل امضاشدهٔ AMO در این حالت فقط از طریق سیاست‌های سازمانی فایرفاکس (Firefox for Enterprise Policies) روی فایرفاکس عادی نصب دائمی می‌شود. نصب موقت از `about:debugging` و نصب در Firefox Developer Edition / Nightly / ESR (با `xpinstall.signatures.required=false`) همچنان کار می‌کند. اگر قصد انتشار عمومی در کانال‌های **On this site** یا **On your own** را دارید، این کلید در آن کانال‌ها با خطای `The "admin_install_only" property is reserved` رد می‌شود و باید نسخهٔ بدون این کلید ساخته شود.
 
 ### بررسی نصب نسخه فایرفاکس
 
@@ -115,7 +116,7 @@
 | فایل فقط تصویر دارد | گزینهٔ «ضبط صدا» خاموش بوده یا دسترسی میکروفون داده نشده است؛ در پنجرهٔ ضبط پیام مربوطه نمایش داده می‌شود. |
 | با بستن پنجرهٔ ضبط، ضبط از بین می‌رود | پنجرهٔ ضبط را نبندید؛ فایرفاکس قبل از بستن هشدار می‌دهد. برای پایان از «توقف و ذخیره» استفاده کنید. |
 | خطای «Could not start …» هنگام شروع | ممکن است دستگاه صوتی در حال استفادهٔ برنامهٔ دیگری باشد؛ گزینهٔ «ضبط صدا» را خاموش کنید و دوباره امتحان کنید. |
-| خطای «admin_install_only must be set to true in an enterprise add-on» هنگام ثبت در AMO | در مرحلهٔ انتشار گزینهٔ **An enterprise add-on** انتخاب شده است؛ آن کانال مخصوص افزونه‌های سازمانی است و کلید `admin_install_only` را الزامی می‌کند. افزونه را با گزینهٔ **On this site** یا **On your own** ثبت کنید؛ مانیفست نیازی به تغییر ندارد. |
+| خطای «admin_install_only must be set to true in an enterprise add-on» هنگام ثبت در AMO | این خطا مربوط به کانال Enterprise است و در مانیفست فعلی (نسخه ۱٫۰٫۰) `admin_install_only: true` قرار داده شده است؛ بستهٔ به‌روزشده را دوباره دانلود کنید و در AMO گزینهٔ **An enterprise add-on** را انتخاب کنید. |
 
 ---
 

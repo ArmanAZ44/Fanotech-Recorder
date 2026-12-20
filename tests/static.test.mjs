@@ -50,8 +50,8 @@ test('Firefox manifest is a separate MV3 build without Chrome-only APIs', () => 
   );
   assert.equal(
     m.browser_specific_settings.gecko.admin_install_only,
-    undefined,
-    'admin_install_only is reserved for enterprise-only add-ons and must not be set in the public Firefox build'
+    true,
+    'Firefox manifest must enable admin_install_only for the AMO Enterprise channel'
   );
   assert.equal(
     m.browser_specific_settings.gecko.update_url,

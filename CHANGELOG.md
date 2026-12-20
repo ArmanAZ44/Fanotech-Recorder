@@ -36,7 +36,7 @@
 - **فایرفاکس:** صفحهٔ دانلود پس از پایان ضبط در پنجرهٔ ضبط باز می‌شد و با بسته شدن آن از بین می‌رفت؛ اکنون در پنجرهٔ معمولی مرورگر (پنجرهٔ تب کلاس) باز می‌شود.
 - **فایرفاکس:** همگام‌سازی وضعیت «در حال ذخیره‌سازی» هنگام توقف ضبط اصلاح شد.
 - **فایرفاکس:** افزودن کلید الزامی `browser_specific_settings.gecko.data_collection_permissions` با مقدار `["none"]` به مانیفست، تا افزونه در نسخه‌های جدید فایرفاکس بدون خطای «The data_collection_permissions property is missing» نصب شود.
-- **فایرفاکس / فروشگاه AMO:** راهنمای انتخاب کانال انتشار به مستندات اضافه شد تا خطای «admin_install_only must be set to true in an enterprise add-on» رفع شود؛ این خطا فقط با انتخاب کانال «An enterprise add-on» در AMO رخ می‌دهد. افزونهٔ عمومی عمداً `admin_install_only` ندارد چون آن کلید نصب را فقط به سیاست‌های سازمانی محدود می‌کند؛ برای ثبت در فروشگاه باید «On this site» یا «On your own» انتخاب شود.
+- **فایرفاکس / فروشگاه AMO (Enterprise):** کلید `browser_specific_settings.gecko.admin_install_only: true` به مانیفست فایرفاکس اضافه شد تا اعتبارسنجی کانال Enterprise در AMO (خطای `admin_install_only must be set to "true" in an enterprise add-on`) بدون خطا انجام شود؛ کلیدهای `data_collection_permissions.required: ["none"]` و `id` و `strict_min_version` حفظ شدند و راهنمای ثبت در کانال Enterprise به مستندات اضافه شد.
 - **هشدارهای اعتبارسنجی Mozilla:** آیکون‌های پاپ‌آپ و نتیجهٔ آزمون آدرس در صفحهٔ تنظیمات بدون `innerHTML` ساخته می‌شوند تا هشدارهای `UNSAFE_VAR_ASSIGNMENT` در addons-linter از بین برود.
 
 ## [1.0.0-beta.1] — 2026-12-20
