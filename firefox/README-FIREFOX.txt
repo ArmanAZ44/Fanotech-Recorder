@@ -22,12 +22,13 @@ xpinstall.signatures.required استفاده کنید. راهنمای کامل �
 https://github.com/ArmanAZ44/Fanotech-Recorder#نصب-نسخه-فایرفاکس
 
 نکته مهم برای انتشار در فروشگاه Mozilla (addons.mozilla.org / AMO):
-این بسته در مانیفست کلید browser_specific_settings.gecko.admin_install_only = true دارد؛
-بنابراین در AMO در مرحله «How to Distribute this Version» گزینه «An enterprise add-on» را
-انتخاب کنید تا اعتبارسنجی کانال Enterprise بدون خطای admin_install_only انجام شود.
-فایل امضاشده در این کانال فقط از طریق سیاست‌های سازمانی فایرفاکس (Firefox for Enterprise
-Policies) نصب دائمی می‌شود؛ نصب موقت با about:debugging همچنان کار می‌کند.
-برای انتشار عمومی در کانال‌های «On this site» یا «On your own» باید نسخه بدون این کلید ساخته شود.
+این بسته مخصوص کانال‌های عادی فروشگاه است و در مانیفست کلید admin_install_only ندارد.
+در AMO در مرحله «How to Distribute this Version» گزینه «On this site» یا «On your own» را
+انتخاب کنید تا اعتبارسنجی بدون خطا انجام شود. گزینه «An enterprise add-on» مخصوص
+افزونه‌های سازمانی است و به admin_install_only = true نیاز دارد که در این بستهٔ عمومی نیست.
+خطای «admin_install_only must be set to true» یعنی کانال Enterprise انتخاب شده و خطای
+«The admin_install_only property is reserved» یعنی بستهٔ دارای این کلید در کانال عادی
+بارگذاری شده است؛ بستهٔ عمومی باید بدون این کلید باشد.
 
 کانال تلگرام: https://t.me/ArmanAZPC
 گیت‌هاب: https://github.com/ArmanAZ44/Fanotech-Recorder

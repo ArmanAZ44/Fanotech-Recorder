@@ -143,7 +143,7 @@ class_1405-09-29_17-42_720p_medium.webm
 
 > **نکته مهم:** نصب از طریق `about:debugging` موقت است و با بستن فایرفاکس از بین می‌رود. برای نصب دائمی، افزونه باید توسط Mozilla امضا شود (انتشار در AMO) یا از **Firefox Developer Edition / Nightly / ESR** با غیرفعال‌کردن `xpinstall.signatures.required` در `about:config` استفاده کنید و سپس فایل XPI را از `about:addons` → چرخ‌دنده → **Install Add-on From File…** نصب کنید. جزئیات کامل در [INSTALL.md](INSTALL.md).
 
-> **نکتهٔ ثبت در فروشگاه Mozilla (AMO):** مانیفست فایرفاکس این نسخه شامل `browser_specific_settings.gecko.admin_install_only: true` و `data_collection_permissions.required: ["none"]` است؛ برای ثبت در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **An enterprise add-on** را انتخاب کنید تا خطای `The "admin_install_only" property must be set to "true" in an enterprise add-on` برطرف شود. این حالت برای توزیع سازمانی است و XPI امضاشده از AMO فقط با سیاست‌های سازمانی فایرفاکس نصب دائمی می‌شود؛ نصب موقت با `about:debugging` همچنان کار می‌کند. برای انتشار عمومی در کانال‌های **On this site** یا **On your own** باید نسخهٔ بدون `admin_install_only` ساخته شود. جزئیات در [INSTALL.md](INSTALL.md).
+> **نکتهٔ ثبت در فروشگاه Mozilla (AMO):** مانیفست فایرفاکس این نسخه شامل `data_collection_permissions.required: ["none"]` است و کلید `admin_install_only` ندارد؛ برای ثبت در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **On this site** یا **On your own** را انتخاب کنید تا اعتبارسنجی بدون خطا انجام شود. گزینهٔ **An enterprise add-on** متعلق به افزونه‌های سازمانی است و به `admin_install_only: true` نیاز دارد که در این بستهٔ عمومی نیست و نباید در کانال‌های عادی فروشگاه استفاده شود. جزئیات در [INSTALL.md](INSTALL.md).
 
 ### ساخت از سورس
 

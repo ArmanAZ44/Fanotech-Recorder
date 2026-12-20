@@ -95,9 +95,11 @@
    - **On your own (unlisted):** Mozilla فقط فایل XPI را امضا می‌کند و آن را از Developer Hub دانلود می‌کنید تا خودتان توزیع کنید (بدون نمایش عمومی در فروشگاه).
 3. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را بارگذاری کنید و مراحل را تا پایان ادامه دهید. حداقل نسخهٔ Firefox در مانیفست `115.0` است و در AMO قابل انتخاب است.
 
-> **مهم — انتشار در کانال Enterprise فروشگاه Mozilla (AMO):**
-> این بسته کلید `browser_specific_settings.gecko.admin_install_only: true` را در مانیفست دارد؛ بنابراین در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **An enterprise add-on** را انتخاب کنید. با همین کلید، خطای `"/browser_specific_settings/gecko/admin_install_only" property must be set to "true"` / `The "admin_install_only" property must be set to "true" in an enterprise add-on` برطرف می‌شود و اعتبارسنجی کانال Enterprise بدون خطا انجام می‌شود. کلیدهای `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` هم در مانیفست حفظ شده‌اند.
-> **توجه:** کلید `admin_install_only: true` مخصوص انتشار سازمانی است؛ فایل امضاشدهٔ AMO در این حالت فقط از طریق سیاست‌های سازمانی فایرفاکس (Firefox for Enterprise Policies) روی فایرفاکس عادی نصب دائمی می‌شود. نصب موقت از `about:debugging` و نصب در Firefox Developer Edition / Nightly / ESR (با `xpinstall.signatures.required=false`) همچنان کار می‌کند. اگر قصد انتشار عمومی در کانال‌های **On this site** یا **On your own** را دارید، این کلید در آن کانال‌ها با خطای `The "admin_install_only" property is reserved` رد می‌شود و باید نسخهٔ بدون این کلید ساخته شود.
+> **مهم — دربارهٔ خطاهای `admin_install_only` در AMO:**
+> این بسته برای انتشار عمومی در فروشگاه است و کلید `admin_install_only` عمداً در مانیفست آن نیست. در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **On this site (listed)** یا **On your own (unlisted)** را انتخاب کنید؛ اعتبارسنجی هر دو کانال با مانیفست فعلی بدون خطا انجام می‌شود.
+> - اگر خطای `"/browser_specific_settings/gecko/admin_install_only" property must be set to "true"` / `The "admin_install_only" property must be set to "true" in an enterprise add-on` دیدید، یعنی گزینهٔ **An enterprise add-on** (یا در صفحهٔ Validate گزینهٔ Enterprise) انتخاب شده است؛ آن کانال مخصوص افزونه‌های سازمانی است و به `admin_install_only: true` نیاز دارد که در این بسته نیست.
+> - اگر خطای `The "admin_install_only" property is reserved and can only be used in enterprise add-ons` دیدید، یعنی بستهٔ قدیمی‌تری که `admin_install_only: true` داشت بارگذاری شده است؛ بستهٔ به‌روزشده را دوباره دانلود کنید (این کلید فقط در بستهٔ مخصوص Enterprise باید باشد و در کانال‌های عادی فروشگاه مجاز نیست).
+> مانیفست این بسته کلیدهای لازم فروشگاه شامل `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` را دارد؛ برای انتشار سازمانی باید یک بستهٔ جداگانه با `admin_install_only: true` ساخته شود.
 
 ### بررسی نصب نسخه فایرفاکس
 
@@ -116,7 +118,8 @@
 | فایل فقط تصویر دارد | گزینهٔ «ضبط صدا» خاموش بوده یا دسترسی میکروفون داده نشده است؛ در پنجرهٔ ضبط پیام مربوطه نمایش داده می‌شود. |
 | با بستن پنجرهٔ ضبط، ضبط از بین می‌رود | پنجرهٔ ضبط را نبندید؛ فایرفاکس قبل از بستن هشدار می‌دهد. برای پایان از «توقف و ذخیره» استفاده کنید. |
 | خطای «Could not start …» هنگام شروع | ممکن است دستگاه صوتی در حال استفادهٔ برنامهٔ دیگری باشد؛ گزینهٔ «ضبط صدا» را خاموش کنید و دوباره امتحان کنید. |
-| خطای «admin_install_only must be set to true in an enterprise add-on» هنگام ثبت در AMO | این خطا مربوط به کانال Enterprise است و در مانیفست فعلی (نسخه ۱٫۰٫۰) `admin_install_only: true` قرار داده شده است؛ بستهٔ به‌روزشده را دوباره دانلود کنید و در AMO گزینهٔ **An enterprise add-on** را انتخاب کنید. |
+| خطای «admin_install_only must be set to true in an enterprise add-on» هنگام ثبت در AMO | گزینهٔ **An enterprise add-on** انتخاب شده است؛ برای فروشگاه عمومی گزینهٔ **On this site** یا **On your own** را انتخاب کنید. |
+| خطای «The admin_install_only property is reserved» هنگام ثبت در AMO | بستهٔ قدیمی دارای `admin_install_only: true` بارگذاری شده است؛ بستهٔ به‌روزشدهٔ نسخه ۱٫۰٫۰ را دوباره دانلود کنید (این بسته برای کانال‌های عادی فروشگاه است و این کلید را ندارد). |
 
 ---
 
