@@ -13,6 +13,9 @@
 
 <br>
 
+<a href="https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/">
+  <img src="https://img.shields.io/badge/Firefox%20Add--ons-Install-ff7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Install from Firefox Add-ons">
+</a>
 <a href="https://github.com/ArmanAZ44/Fanotech-Recorder/releases/latest">
   <img src="https://img.shields.io/badge/Download-v1.0.0-03b36e?style=for-the-badge&logo=github&logoColor=white" alt="Download v1.0.0">
 </a>
@@ -29,7 +32,7 @@
   افزونه مرورگر برای ضبط کلاس‌های آنلاین <a href="https://fanotech.ir">فنوتک</a> با انتخاب آزاد کیفیت تصویر (144p تا 1080p) و بیتریت (ضعیف، متوسط، قوی) — با دو نسخهٔ جداگانه برای کروم/اج/سایر مرورگرها و فایرفاکس
 </p>
 
-> **نسخه ۱٫۰٫۰ (پایدار):** نسخهٔ اول به‌طور کامل منتشر شد. اگر با خطا یا مشکلی روبه‌رو شدید، از بخش [Issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues) گزارش دهید. تازه‌ترین خبرها را هم در [کانال تلگرام](https://t.me/ArmanAZPC) دنبال کنید.
+> **نسخه ۱٫۰٫۰ (پایدار):** نسخهٔ اول به‌طور کامل منتشر شد و نسخهٔ فایرفاکس در [فروشگاه Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/) پذیرفته و منتشر شده است. اگر با خطا یا مشکلی روبه‌رو شدید، از بخش [Issues](https://github.com/ArmanAZ44/Fanotech-Recorder/issues) گزارش دهید. تازه‌ترین خبرها را هم در [کانال تلگرام](https://t.me/ArmanAZPC) دنبال کنید.
 
 ---
 
@@ -39,12 +42,12 @@
 
 | ویژگی | نسخه کروم / اج / بریو / اپرا | نسخه فایرفاکس |
 |---|---|---|
-| فایل نصبی | `fanotech-recorder-chrome-edge-v1.0.0.zip` | `fanotech-recorder-firefox-v1.0.0.xpi` (یا `.zip`) |
+| فایل نصبی | `fanotech-recorder-chrome-edge-v1.0.0.zip` | منتشرشده در [فروشگاه Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/) (یا `fanotech-recorder-firefox-v1.0.0.xpi` / `.zip` برای نصب دستی) |
 | موتور ضبط | `tabCapture` + سند Offscreen — ضبط مستقیم تب در پس‌زمینه | پنجرهٔ ضبط اختصاصی + `getDisplayMedia` (انتخاب تب/پنجره/صفحه) |
 | صدا | صدای مستقیم تب (استریو) | میکروفون یا ورودی صوتی سیستم (مثلاً Stereo Mix) |
 | فرمت خروجی | WebM (VP9/VP8 + Opus) و MP4 آزمایشی | WebM (VP8 + Opus) |
 | حداقل نسخه مرورگر | Chrome / Edge 116 | Firefox 140 (اندروید 142) |
-| روش نصب | `Load unpacked` در صفحه افزونه‌ها | `Load Temporary Add-on` در `about:debugging` |
+| روش نصب | `Load unpacked` در صفحه افزونه‌ها | نصب مستقیم از [فروشگاه Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/)؛ برای توسعه: `Load Temporary Add-on` در `about:debugging` |
 | بسته شدن پنجره | ضبط در پس‌زمینه ادامه دارد | پنجرهٔ ضبط باید باز بماند (کوچک کردن اشکالی ندارد) |
 
 > آموزش گام‌به‌گام نصب هر دو نسخه (همراه با رفع اشکال) در فایل **[INSTALL.md](INSTALL.md)** آمده است.
@@ -93,6 +96,8 @@
 </p>
 <p align="center"><sub>صفحه دانلود در فایرفاکس — خروجی WebM با تاریخ شمسی و ساعت به وقت ایران</sub></p>
 
+<p align="center"><sub>گالری تصاویر فروشگاه فایرفاکس در <a href="https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/">صفحهٔ AMO</a> — فایل‌های ۲۴۰۰×۱۸۰۰ در <code>docs/amo-screenshots/</code></sub></p>
+
 ## قابلیت‌ها
 
 - **شناسایی خودکار صفحه کلاس:** لینک‌های `fanotech.ir/<کد>` و `conference.fanotech.ir/<کد>` به‌صورت خودکار شناسایی می‌شوند و روی آیکون افزونه نشانگر «●» ظاهر می‌شود. الگوهای اضافی برای پلتفرم‌های دیگر (Zoom، Meet، Skyroom و...) در تنظیمات قابل تعریف است.
@@ -135,15 +140,21 @@ class_1405-09-29_17-42_720p_medium.webm
 
 ### نصب نسخه فایرفاکس
 
+**روش پیشنهادی — نصب مستقیم از فروشگاه Firefox Add-ons (AMO):**
+
+1. وارد صفحهٔ افزونه در [فروشگاه Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/) شوید.
+2. روی **Add to Firefox** (افزودن به فایرفاکس) کلیک کنید و درخواست دسترسی‌ها را تأیید کنید.
+3. افزونه به‌صورت دائمی نصب و به‌روزرسانی می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و **Fanotech Class Recorder for Firefox** را Pin کنید.
+
+**روش دستی (برای توسعه/تست) — نصب موقت از فایل XPI:**
+
 1. فایل `fanotech-recorder-firefox-v1.0.0.xpi` (یا `fanotech-recorder-firefox-v1.0.0.zip`) را از بخش [Releases](../../releases/latest) دانلود کنید.
 2. در نوار آدرس فایرفاکس این آدرس را باز کنید: `about:debugging#/runtime/this-firefox`
 3. روی **Load Temporary Add-on…** کلیک کنید.
 4. فایل `fanotech-recorder-firefox-v1.0.0.xpi` را انتخاب کنید (اگر از ZIP استفاده می‌کنید، ابتدا آن را استخراج کنید و `manifest.json` داخل آن را انتخاب کنید).
-5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotech Recorder را Pin کنید.
+5. افزونه همین حالا نصب می‌شود؛ روی آیکون پازل در نوار ابزار کلیک کنید و Fanotech Class Recorder for Firefox را Pin کنید.
 
-> **نکته مهم:** نصب از طریق `about:debugging` موقت است و با بستن فایرفاکس از بین می‌رود. برای نصب دائمی، افزونه باید توسط Mozilla امضا شود (انتشار در AMO) یا از **Firefox Developer Edition / Nightly / ESR** با غیرفعال‌کردن `xpinstall.signatures.required` در `about:config` استفاده کنید و سپس فایل XPI را از `about:addons` → چرخ‌دنده → **Install Add-on From File…** نصب کنید. جزئیات کامل در [INSTALL.md](INSTALL.md).
-
-> **نکتهٔ ثبت در فروشگاه Mozilla (AMO):** مانیفست فایرفاکس این نسخه شامل `data_collection_permissions.required: ["none"]` است و کلید `admin_install_only` ندارد؛ برای ثبت در AMO در مرحلهٔ **How to Distribute this Version** گزینهٔ **On this site** یا **On your own** را انتخاب کنید تا اعتبارسنجی بدون خطا انجام شود. گزینهٔ **An enterprise add-on** متعلق به افزونه‌های سازمانی است و به `admin_install_only: true` نیاز دارد که در این بستهٔ عمومی نیست و نباید در کانال‌های عادی فروشگاه استفاده شود. جزئیات در [INSTALL.md](INSTALL.md).
+> **نکته مهم:** نصب از طریق `about:debugging` موقت است و با بستن فایرفاکس از بین می‌رود. برای نصب دائمی از [فروشگاه Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/) استفاده کنید (یا از **Firefox Developer Edition / Nightly / ESR** با غیرفعال‌کردن `xpinstall.signatures.required` در `about:config` و نصب XPI از `about:addons` → **Install Add-on From File…**). جزئیات کامل و راهنمای انتشار نسخه‌های بعدی در [INSTALL.md](INSTALL.md).
 
 ### ساخت از سورس
 

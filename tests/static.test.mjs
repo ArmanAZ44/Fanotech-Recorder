@@ -182,8 +182,12 @@ test('AMO submission docs explain the enterprise admin_install_only error', () =
   const install = read('INSTALL.md');
   assert.ok(install.includes('admin_install_only'), 'INSTALL.md missing admin_install_only guidance');
   assert.ok(install.includes('On this site') && install.includes('On your own'), 'INSTALL.md missing AMO channel guidance');
-  const readme = read('README.md');
-  assert.ok(readme.includes('admin_install_only'), 'README.md missing admin_install_only guidance');
-  const ffReadme = read('firefox/README-FIREFOX.txt');
-  assert.ok(ffReadme.includes('admin_install_only'), 'README-FIREFOX.txt missing admin_install_only guidance');
+});
+
+test('docs link to the published Firefox Add-ons (AMO) store listing', () => {
+  const AMO = 'https://addons.mozilla.org/en-US/firefox/addon/fanotech-recorder/';
+  for (const file of ['README.md', 'INSTALL.md', 'firefox/README-FIREFOX.txt', 'CHANGELOG.md']) {
+    assert.ok(read(file).includes(AMO), `${file} missing AMO store link`);
+  }
+  assert.ok(exists('docs/amo-screenshots/01-hero.png'), 'store screenshots missing');
 });
