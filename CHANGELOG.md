@@ -39,6 +39,7 @@
 - **فایرفاکس / فروشگاه AMO:** کلید `admin_install_only` از مانیفست عمومی فایرفاکس حذف شد تا ثبت در کانال‌های عادی فروشگاه Mozilla (`On this site` / `On your own`) بدون خطای `The "admin_install_only" property is reserved and can only be used in enterprise add-ons` انجام شود؛ کلیدهای `id`، `strict_min_version` و `data_collection_permissions.required: ["none"]` در مانیفست حفظ شدند و راهنمای تفاوت کانال عمومی با کانال Enterprise به مستندات اضافه شد.
 - **هشدارهای اعتبارسنجی Mozilla:** آیکون‌های پاپ‌آپ و نتیجهٔ آزمون آدرس در صفحهٔ تنظیمات بدون `innerHTML` ساخته می‌شوند تا هشدارهای `UNSAFE_VAR_ASSIGNMENT` در addons-linter از بین برود.
 - **حداقل نسخهٔ فایرفاکس در مانیفست:** مقدار `browser_specific_settings.gecko.strict_min_version` به `140.0` (نسخه‌ای که `data_collection_permissions` در آن معرفی شد) و `browser_specific_settings.gecko_android.strict_min_version` به `142.0` به‌روزرسانی شد تا هشدارهای «Manifest key not supported by the specified minimum Firefox version» و «... Firefox for Android version» در AMO از بین برود.
+- **نام افزونهٔ فایرفاکس (قانون علائم تجاری Mozilla):** نام مانیفست از `Fanotech Class Recorder (Firefox)` به `Fanotech Class Recorder for Firefox` تغییر کرد تا با قانون AMO برای استفاده از نام Firefox (پسوند `for Firefox`) سازگار باشد و خطای «Add-on names cannot contain the Mozilla or Firefox trademarks» در AMO رفع شود.
 
 ## [1.0.0-beta.1] — 2026-12-20
 

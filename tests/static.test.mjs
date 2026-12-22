@@ -39,7 +39,11 @@ test('Firefox manifest is a separate MV3 build without Chrome-only APIs', () => 
   const m = json('firefox/manifest.json');
   assert.equal(m.manifest_version, 3);
   assert.equal(m.version, '1.0.0');
-  assert.ok(m.name.includes('Firefox'));
+  assert.equal(m.name, 'Fanotech Class Recorder for Firefox');
+  assert.equal(m.name.toLowerCase().split('firefox').length - 1, 1, 'name may contain Firefox once');
+  assert.ok(!m.name.toLowerCase().includes('mozilla'), 'name must not contain Mozilla trademark');
+  assert.ok(m.name.toLowerCase().endsWith(' for firefox'), 'AMO only allows the "for Firefox" suffix');
+  assert.equal(m.action.default_title, 'Fanotech Class Recorder for Firefox');
   assert.ok(m.browser_specific_settings && m.browser_specific_settings.gecko);
   assert.ok(m.browser_specific_settings.gecko.id.includes('@'));
   assert.ok(parseFloat(m.browser_specific_settings.gecko.strict_min_version) >= 140);

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Fanotech Class Recorder (Firefox)",
+  "name": "Fanotech Class Recorder for Firefox",
   "short_name": "Fanotech Recorder",
   "version": "1.0.0",
   "description": "ضبط کلاس‌های آنلاین فنوتک در فایرفاکس با کیفیت و بیتریت دلخواه (144p تا 1080p)",
@@ -25,7 +25,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Fanotech Class Recorder (Firefox)",
+    "default_title": "Fanotech Class Recorder for Firefox",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
